@@ -49,7 +49,7 @@ export function HobbiesSection() {
     <Section id="hobbies">
       <Container>
         <SectionHeader
-          label="02 / Hobbies"
+          label="03 / Hobbies"
           subtitle="Was ich außerhalb des Terminals mache."
           className="mb-8"
         />

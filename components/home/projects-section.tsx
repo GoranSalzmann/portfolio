@@ -8,7 +8,7 @@ export function ProjectsSection() {
     <Section id="projects" variant="surface">
       <Container>
         <SectionHeader
-          label="03 / Ausgewählte Projekte"
+          label="02 / Ausgewählte Projekte"
           subtitle="Case Studies mit Architektur, Tech Stack und Entstehungsgeschichte."
           className="mb-12"
         />

@@ -10,8 +10,8 @@ export default function Home() {
     <main>
       <HeroSection />
       <AboutSection />
-      <HobbiesSection />
       <ProjectsSection />
+      <HobbiesSection />
       <TimelineSection />
       <ContactSection />
     </main>

@@ -8,8 +8,8 @@ export const site = {
 
 export const navLinks = [
   { label: "About", href: "/#about" },
-  { label: "Hobbies", href: "/#hobbies" },
   { label: "Projekte", href: "/#projects" },
+  { label: "Hobbies", href: "/#hobbies" },
   { label: "Timeline", href: "/#timeline" },
   { label: "Kontakt", href: "/#contact" },
 ];
