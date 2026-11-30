@@ -13,9 +13,8 @@ export function ContactSection() {
         <div className="max-w-2xl space-y-8">
           <SectionHeader label={sectionLabel("contact")} />
           <p className="text-lg leading-relaxed text-muted">
-            Ich suche den Einstieg als Softwareengineer und bringe gerne
-            Kenntnisse für saubere, skalierbare Lösungen in innovative
-            Projekte ein. Schreiben Sie mir, wenn das passt.
+            Fragen zu meinen Projekten, Austausch über Technik oder einfach
+            Hallo sagen? Schreiben Sie mir gerne.
           </p>
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
             <Button href={`mailto:${site.email}`}>
