@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { ChipList } from "@/components/ui/chip";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -12,6 +12,8 @@ interface ProjectHeroProps {
   duration: string;
   status: string;
   backHref?: string;
+  /** Optional external links (repository, docs, demo) shown under the meta line. */
+  links?: { label: string; href: string }[];
 }
 
 export function ProjectHero({
@@ -22,6 +24,7 @@ export function ProjectHero({
   duration,
   status,
   backHref = "/#projects",
+  links,
 }: ProjectHeroProps) {
   return (
     <Section variant="surface" padding="hero">
@@ -56,6 +59,23 @@ export function ProjectHero({
             <span>|</span>
             <span>Status: {status}</span>
           </div>
+
+          {links && links.length > 0 && (
+            <div className="flex flex-wrap gap-3">
+              {links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border border-border px-4 py-2 font-display text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+                >
+                  {link.label}
+                  <ArrowUpRight size={14} />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </Container>
     </Section>

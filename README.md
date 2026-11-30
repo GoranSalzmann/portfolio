@@ -13,6 +13,7 @@ Single-scroll landing page with anchor navigation. Project case studies live on 
 | Route | Description |
 |-------|-------------|
 | `/` | Landing — About, Hobbies, Projects, Timeline, Contact |
+| `/project/tincan` | Case study: Tin Can (self-hosted voice & text chat) |
 | `/project/emulator` | Example project case study |
 
 Content is inlined directly in page and section components. Only global config (name, nav, social links) lives in [`lib/site.ts`](lib/site.ts).
@@ -27,6 +28,8 @@ app/
 ├── page.tsx                # Home — composes all sections
 ├── not-found.tsx           # Styled 404 page
 └── project/
+    ├── tincan/
+    │   └── page.tsx        # Tin Can case study
     └── emulator/
         └── page.tsx        # Project case study
 
@@ -49,17 +52,25 @@ lib/
 
 Small, composable building blocks assembled directly in page files — no monolithic layout wrappers, no separate data layer.
 
-**UI primitives:** `Container` · `Section` · `SectionHeader` · `Chip` · `Card` · `Button` · `TextLink` · `ImageFrame` · `TwoColumn` · `StatGrid` · `FeatureGrid` · `QuoteBlock` · `Timeline` · `ProjectCard` · `CodeBlock`
+**UI primitives:** `Container` · `Section` · `SectionHeader` · `Chip` · `Card` · `Button` · `TextLink` · `ImageFrame` · `BrowserFrame` · `PhoneFrame` · `ComparisonBar` · `TwoColumn` · `StatGrid` · `FeatureGrid` · `QuoteBlock` · `Timeline` · `ProjectCard` · `CodeBlock`
 
 **Project blocks:**
 
 | Component | Purpose |
 |-----------|---------|
-| `ProjectHero` | Title, tags, year, duration, status, back link |
+| `ProjectHero` | Title, tags, year, duration, status, back link, external links |
+| `ProjectShowcase` | Large lead screenshot in a browser frame |
+| `ProjectOverview` | Intro text + fact sheet |
 | `ProjectDescription` | Two-column text + screenshot |
 | `ProjectFeatures` | Feature cards + stat grid |
-| `ProjectGallery` | Image grid |
-| `ProjectNav` | Previous / next project links |
+| `ProjectArchitecture` | Architecture planes: path and failure impact |
+| `ProjectTechStack` | Stack grouped by layer, with reasons |
+| `ProjectDecisions` | ADR cards with measured comparisons |
+| `ProjectProcess` | Numbered development steps + quote |
+| `ProjectHistory` | Dated project log with versions |
+| `ProjectScreens` | Desktop + phone screenshot |
+| `ProjectGallery` | Image grid with optional captions |
+| `ProjectNav` | Previous / next project links (optional) |
 
 ---
 

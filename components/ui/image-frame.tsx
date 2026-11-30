@@ -6,7 +6,7 @@ interface ImageFrameProps {
   alt: string;
   className?: string;
   hover?: boolean;
-  aspect?: "video" | "auto";
+  aspect?: "video" | "screen" | "auto";
   fill?: boolean;
 }
 
@@ -23,24 +23,29 @@ export function ImageFrame({
     hover && "transition-transform duration-500 hover:scale-105"
   );
 
-  if (fill || aspect === "video") {
+  if (fill || aspect === "video" || aspect === "screen") {
     return (
       <div
         className={cn(
           "relative overflow-hidden border border-border",
           aspect === "video" && "aspect-[4/3]",
+          aspect === "screen" && "aspect-[5/3]",
           className
         )}
       >
-        <Image src={src} alt={alt} fill className={imageClassName} sizes="(max-width: 768px) 100vw, 33vw" />
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          className={cn(imageClassName, aspect === "screen" && "object-top")}
+          sizes="(max-width: 768px) 100vw, 33vw"
+        />
       </div>
     );
   }
 
   return (
-    <div
-      className={cn("overflow-hidden border border-border", className)}
-    >
+    <div className={cn("overflow-hidden border border-border", className)}>
       <Image
         src={src}
         alt={alt}
