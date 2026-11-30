@@ -9,9 +9,13 @@ import { Button } from "@/components/ui/button";
 import { CodeBlock } from "@/components/ui/code-block";
 import { Container } from "@/components/ui/container";
 import { navLinks } from "@/lib/site";
+import { useHydrated } from "@/lib/use-hydrated";
 
 export default function NotFound() {
   const pathname = usePathname();
+  // The 404 page is prerendered once, so the requested path is only known
+  // in the browser.
+  const hydrated = useHydrated();
 
   return (
     <main className="relative flex min-h-screen items-center overflow-hidden bg-background">
@@ -39,7 +43,7 @@ export default function NotFound() {
           <CodeBlock>
             <p className="mb-3 text-muted">
               $ navigate{" "}
-              <span className="text-foreground">{pathname}</span>
+              <span className="text-foreground">{hydrated ? pathname : ""}</span>
             </p>
             <p>
               <span className="keyword">Error</span>
