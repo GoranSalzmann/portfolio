@@ -17,7 +17,7 @@ const timelineItems: TimelineEntry[] = [
     year: "2024-2026",
     title: "Anwendungsentwickler @ Brummer Logistik",
     description:
-      "Entwicklung einer neuen Lager-Begleitapp – eines der zentralen Systeme eines Speditions- und Logistikbetriebs. Aufgrund der Leistungen in der Ausbildung für die Rolle ausgewählt; Softwarearchitektur von Tag 1 an.",
+      "Ausbildungsbetrieb und nach dem Abschluss übernommen. Aufgrund der Leistungen in der Ausbildung mit der Entwicklung einer neuen Lager-Begleitapp betraut – eines der zentralen Systeme eines Speditions- und Logistikbetriebs; Softwarearchitektur von Tag 1 an.",
     tags: ["Software Engineering", "System Architecture", "Logistik"],
     side: "right",
   },
