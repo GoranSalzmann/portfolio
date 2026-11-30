@@ -83,7 +83,11 @@ export function entryMetadata(entry: Entry): Metadata {
     openGraph: {
       title: entry.seo.ogTitle ?? entry.title,
       description: entry.seo.ogDescription ?? entry.seo.description,
-      images: [{ url: image.src, width: image.width, height: image.height }],
+      // Projects get a generated image from their route's opengraph-image.tsx
+      // (see lib/og-entry.tsx); hobby albums use their photo.
+      ...(entry.kind === "hobby" && {
+        images: [{ url: image.src, width: image.width, height: image.height }],
+      }),
     },
   };
 }
