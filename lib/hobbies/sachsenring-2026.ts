@@ -54,8 +54,8 @@ export const sachsenring2026 = {
     },
     {
       src: `${DIR}/kurve.webp`,
-      alt: "Mehrere MotoGP-Motorräder in einer Linkskurve mit schwarz-rot-goldenen Curbs",
-      caption: "Das Feld im Linksbogen – aus der Nähe lauter, als man denkt.",
+      alt: "Mehrere MotoGP-Motorräder in T1 mit schwarz-rot-goldenen Curbs",
+      caption: "Das Feld in T1 – aus der Nähe lauter, als man denkt.",
       width: 1500,
       height: 2000,
     },
