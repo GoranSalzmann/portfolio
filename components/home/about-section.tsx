@@ -1,14 +1,14 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
+import { SectionHeader } from "@/components/ui/section-header";
+import { sectionLabel } from "@/lib/site";
 
 export function AboutSection() {
   return (
     <Section id="about">
       <Container>
         <div className="space-y-8">
-          <h2 className="section-label">01 / About</h2>
+          <SectionHeader label={sectionLabel("about")} />
           <div className="max-w-3xl space-y-6 leading-relaxed text-muted">
             <p>
               Ich suche den Einstieg als Softwareengineer in einem innovativen

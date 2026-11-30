@@ -10,37 +10,20 @@ import {
 } from "react";
 import {
   applyTheme,
-  cyclePreference,
   getPreferenceServerSnapshot,
   getPreferenceSnapshot,
   setThemePreference,
   subscribePreference,
-  type ResolvedTheme,
   type ThemePreference,
 } from "@/lib/theme";
+import { useMediaQuery } from "@/lib/use-media-query";
 
 type ThemeContextValue = {
   preference: ThemePreference;
-  resolved: ResolvedTheme;
-  cycleTheme: () => void;
   setPreference: (preference: ThemePreference) => void;
 };
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
-
-function subscribeSystemTheme(callback: () => void) {
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
-  media.addEventListener("change", callback);
-  return () => media.removeEventListener("change", callback);
-}
-
-function getSystemIsDarkSnapshot() {
-  return window.matchMedia("(prefers-color-scheme: dark)").matches;
-}
-
-function getSystemIsDarkServerSnapshot() {
-  return false;
-}
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const preference = useSyncExternalStore(
@@ -48,13 +31,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     getPreferenceSnapshot,
     getPreferenceServerSnapshot
   );
-  const systemIsDark = useSyncExternalStore(
-    subscribeSystemTheme,
-    getSystemIsDarkSnapshot,
-    getSystemIsDarkServerSnapshot
-  );
-  const resolved: ResolvedTheme =
-    preference === "system" ? (systemIsDark ? "dark" : "light") : preference;
+  // Re-apply when the OS scheme flips while following "system".
+  const systemIsDark = useMediaQuery("(prefers-color-scheme: dark)");
 
   useEffect(() => {
     applyTheme(preference);
@@ -64,13 +42,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setThemePreference(next);
   }, []);
 
-  const cycleTheme = useCallback(() => {
-    setThemePreference(cyclePreference(preference));
-  }, [preference]);
-
   const value = useMemo(
-    () => ({ preference, resolved, cycleTheme, setPreference }),
-    [preference, resolved, cycleTheme, setPreference]
+    () => ({ preference, setPreference }),
+    [preference, setPreference]
   );
 
   return (

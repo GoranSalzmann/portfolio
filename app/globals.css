@@ -30,6 +30,8 @@
   --color-accent-30: var(--color-amber-30);
   --color-on-accent: var(--color-deep-space);
 
+  --shadow-frame: 0 30px 80px -40px rgb(0 0 0 / 0.6);
+
   --font-display: var(--font-space-grotesk);
   --font-body: var(--font-inter);
   --font-mono: var(--font-ibm-plex-mono);
@@ -142,6 +144,16 @@ body {
   color: var(--color-accent);
   text-transform: uppercase;
   letter-spacing: 0.1em;
+}
+
+/* Small uppercase mono caption for labels, meta lines and table keys. */
+@utility meta-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  color: var(--color-muted);
 }
 
 .text-link {

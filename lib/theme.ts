@@ -50,11 +50,6 @@ export function applyTheme(preference: ThemePreference): ResolvedTheme {
   return resolved;
 }
 
-export function cyclePreference(current: ThemePreference): ThemePreference {
-  const index = THEME_CYCLE.indexOf(current);
-  return THEME_CYCLE[(index + 1) % THEME_CYCLE.length];
-}
-
 type PreferenceListener = () => void;
 const preferenceListeners = new Set<PreferenceListener>();
 

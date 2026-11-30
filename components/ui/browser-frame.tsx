@@ -31,7 +31,7 @@ export function BrowserFrame({
   return (
     <figure
       className={cn(
-        "overflow-hidden border border-border bg-surface shadow-[0_30px_80px_-40px_rgba(0,0,0,0.6)]",
+        "overflow-hidden border border-border bg-surface shadow-frame",
         className
       )}
     >

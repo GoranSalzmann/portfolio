@@ -2,6 +2,7 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Timeline, type TimelineEntry } from "@/components/ui/timeline";
+import { sectionLabel } from "@/lib/site";
 
 const timelineItems: TimelineEntry[] = [
   {
@@ -50,7 +51,7 @@ export function TimelineSection() {
     <Section id="timeline" variant="surface">
       <Container>
         <SectionHeader
-          label="04 / Werdegang"
+          label={sectionLabel("timeline", "Werdegang")}
           subtitle="Von der Ausbildung zum Berufseinstieg als Anwendungsentwickler."
           className="mb-16"
         />

@@ -4,26 +4,25 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
-
-export interface GalleryPhoto {
-  src: string;
-  alt: string;
-  caption?: string;
-  width: number;
-  height: number;
-  /** CSS object-position for the cropped grid tile, e.g. "center 70%". */
-  focus?: string;
-}
+import type { Photo } from "@/lib/entry";
+import { pad2 } from "@/lib/format";
 
 interface PhotoGalleryProps {
-  photos: GalleryPhoto[];
+  photos: Photo[];
+  /**
+   * "masonry" balances mixed portrait/landscape photos in three columns;
+   * "grid" crops every tile to the same `aspect`.
+   */
+  layout?: "masonry" | "grid";
+  /** Tile ratio for the grid layout: "photo" 4:3, "screen" 5:3 (top-aligned). */
+  aspect?: "photo" | "screen";
   className?: string;
 }
 
 const COLUMNS = 3;
 
 /** Splits photos in order into columns of near-equal count. */
-function splitColumns(photos: GalleryPhoto[]) {
+function splitColumns(photos: Photo[]) {
   const size = Math.ceil(photos.length / COLUMNS);
   return Array.from({ length: COLUMNS }, (_, c) =>
     photos.slice(c * size, (c + 1) * size)
@@ -31,7 +30,7 @@ function splitColumns(photos: GalleryPhoto[]) {
 }
 
 /** Natural column height in units of column width. */
-const columnHeight = (column: GalleryPhoto[]) =>
+const columnHeight = (column: Photo[]) =>
   column.reduce((sum, photo) => sum + photo.height / photo.width, 0);
 
 /**
@@ -40,10 +39,16 @@ const columnHeight = (column: GalleryPhoto[]) =>
  * stretched or shrunk to the same height, and every photo absorbs its share
  * by cropping (object-cover, optional `focus`). Top and bottom edges stay
  * flush. Below `md` it falls back to a plain uncropped CSS-columns masonry.
- * Clicking a photo opens the uncropped image in a native <dialog> lightbox
- * (←/→/Esc, swipe).
+ * The "grid" layout instead crops every tile to one aspect ratio – for
+ * screenshots. Clicking a photo opens the uncropped image in a native
+ * <dialog> lightbox (←/→/Esc, swipe).
  */
-export function PhotoGallery({ photos, className }: PhotoGalleryProps) {
+export function PhotoGallery({
+  photos,
+  layout = "masonry",
+  aspect = "photo",
+  className,
+}: PhotoGalleryProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const touchStartX = useRef<number | null>(null);
   const [index, setIndex] = useState<number | null>(null);
@@ -81,69 +86,102 @@ export function PhotoGallery({ photos, className }: PhotoGalleryProps) {
     columns.reduce((sum, column) => sum + columnHeight(column), 0) /
     columns.length;
 
+  const tile = (photo: Photo, masonry: boolean) => {
+    const i = photos.indexOf(photo);
+    return (
+      <figure
+        key={photo.src}
+        className={cn(
+          "flex flex-col gap-3",
+          masonry &&
+            "mb-6 break-inside-avoid md:mb-0 md:min-h-0 md:[flex:var(--share)_1_0%]"
+        )}
+        style={
+          masonry
+            ? ({
+                "--share": photo.height / photo.width,
+                "--photo-ratio": `${photo.width} / ${photo.height}`,
+              } as React.CSSProperties)
+            : undefined
+        }
+      >
+        <button
+          type="button"
+          onClick={() => open(i)}
+          className={cn(
+            "group relative block w-full cursor-zoom-in overflow-hidden border border-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+            masonry
+              ? "aspect-(--photo-ratio) md:aspect-auto md:min-h-0 md:flex-1"
+              : aspect === "screen"
+                ? "aspect-[5/3]"
+                : "aspect-[4/3]"
+          )}
+          aria-label={`Foto vergrößern: ${photo.alt}`}
+        >
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 400px"
+            style={{
+              objectPosition:
+                photo.focus ?? (aspect === "screen" && !masonry ? "top" : "center"),
+            }}
+            className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+          <span className="absolute right-3 bottom-3 flex h-8 w-8 items-center justify-center bg-background/80 text-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+            <Expand size={14} />
+          </span>
+        </button>
+        {photo.caption && (
+          <figcaption
+            className={cn(
+              "font-mono text-xs leading-relaxed text-muted",
+              masonry && "md:line-clamp-2 md:min-h-[3.25em]"
+            )}
+          >
+            <span className="text-accent">{pad2(i + 1)}</span>{" "}
+            {photo.caption}
+          </figcaption>
+        )}
+      </figure>
+    );
+  };
+
   return (
     <>
-      <div
-        className={cn(
-          "columns-1 gap-6 sm:columns-2 md:grid md:grid-cols-3 md:items-start",
-          className
-        )}
-      >
-        {columns.map((column) => (
-          <div
-            key={column[0].src}
-            className="contents md:flex md:aspect-(--column-ratio) md:flex-col md:gap-6"
-            style={
-              {
-                "--column-ratio": `1 / ${targetHeight}`,
-              } as React.CSSProperties
-            }
-          >
-            {column.map((photo) => {
-              const i = photos.indexOf(photo);
-              return (
-                <figure
-                  key={photo.src}
-                  className="mb-6 flex break-inside-avoid flex-col gap-3 md:mb-0 md:min-h-0 md:[flex:var(--share)_1_0%]"
-                  style={
-                    {
-                      "--share": photo.height / photo.width,
-                      "--photo-ratio": `${photo.width} / ${photo.height}`,
-                    } as React.CSSProperties
-                  }
-                >
-                  <button
-                    type="button"
-                    onClick={() => open(i)}
-                    className="group relative block aspect-(--photo-ratio) w-full cursor-zoom-in overflow-hidden border border-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:aspect-auto md:min-h-0 md:flex-1"
-                    aria-label={`Foto vergrößern: ${photo.alt}`}
-                  >
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 400px"
-                      style={{ objectPosition: photo.focus ?? "center" }}
-                      className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                    />
-                    <span className="absolute right-3 bottom-3 flex h-8 w-8 items-center justify-center bg-background/80 text-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                      <Expand size={14} />
-                    </span>
-                  </button>
-                  {photo.caption && (
-                    <figcaption className="font-mono text-xs leading-relaxed text-muted md:line-clamp-2 md:min-h-[3.25em]">
-                      <span className="text-accent">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>{" "}
-                      {photo.caption}
-                    </figcaption>
-                  )}
-                </figure>
-              );
-            })}
-          </div>
-        ))}
-      </div>
+      {layout === "grid" ? (
+        <div
+          className={cn(
+            "grid grid-cols-1 gap-6",
+            aspect === "screen" ? "sm:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-3",
+            className
+          )}
+        >
+          {photos.map((photo) => tile(photo, false))}
+        </div>
+      ) : (
+        <div
+          className={cn(
+            "columns-1 gap-6 sm:columns-2 md:grid md:grid-cols-3 md:items-start",
+            className
+          )}
+        >
+          {columns.map((column) => (
+            <div
+              key={column[0].src}
+              className="contents md:flex md:aspect-(--column-ratio) md:flex-col md:gap-6"
+              style={
+                {
+                  "--column-ratio": `1 / ${targetHeight}`,
+                } as React.CSSProperties
+              }
+            >
+              {column.map((photo) => tile(photo, true))}
+            </div>
+          ))}
+        </div>
+      )}
 
       <dialog
         ref={dialogRef}
@@ -168,9 +206,9 @@ export function PhotoGallery({ photos, className }: PhotoGalleryProps) {
             <div className="flex items-center justify-between px-4 py-3 font-mono text-xs uppercase tracking-wider text-stone md:px-6">
               <span>
                 <span className="text-amber">
-                  {String(index + 1).padStart(2, "0")}
+                  {pad2(index + 1)}
                 </span>{" "}
-                / {String(photos.length).padStart(2, "0")}
+                / {pad2(photos.length)}
               </span>
               <button
                 type="button"
