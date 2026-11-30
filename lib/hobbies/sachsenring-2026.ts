@@ -4,6 +4,8 @@ export interface Photo {
   caption: string;
   width: number;
   height: number;
+  /** object-position for the cropped gallery tile. */
+  focus?: string;
 }
 
 const DIR = "/hobbies/sachsenring-2026";
@@ -35,13 +37,6 @@ export const sachsenring2026 = {
       height: 2000,
     },
     {
-      src: `${DIR}/paddock.webp`,
-      alt: "Blick über die Strecke auf das Fahrerlager mit den Trucks der Teams und Michelin-Banden",
-      caption: "Fahrerlager hinter der Strecke: Team-Trucks, Hospitality, bestes Wetter.",
-      width: 2000,
-      height: 1500,
-    },
-    {
       src: `${DIR}/kurve.webp`,
       alt: "Mehrere MotoGP-Motorräder in einer Linkskurve mit schwarz-rot-goldenen Curbs",
       caption: "Das Feld im Linksbogen – aus der Nähe lauter, als man denkt.",
@@ -49,10 +44,19 @@ export const sachsenring2026 = {
       height: 2000,
     },
     {
+      src: `${DIR}/paddock.webp`,
+      alt: "Blick über die Strecke auf das Fahrerlager mit den Trucks der Teams und Michelin-Banden",
+      caption: "Fahrerlager hinter der Strecke: Team-Trucks, Hospitality, bestes Wetter.",
+      width: 2000,
+      focus: "center 85%",
+      height: 1500,
+    },
+    {
       src: `${DIR}/zuschauerhang.webp`,
       alt: "Zuschauer mit Sonnenschirmen am Hang über der Geraden, Tribünen im Hintergrund",
       caption: "Am Hang über der Geraden: Sonnenschirm, Tribünen, Windräder am Horizont.",
       width: 2000,
+      focus: "center bottom",
       height: 1500,
     },
     {
@@ -60,6 +64,7 @@ export const sachsenring2026 = {
       alt: "Siegerehrung des Tissot Sprints mit drei Fahrern auf dem Podium, Zuschauer filmen mit Smartphones",
       caption: "Podium nach dem Tissot Sprint am Samstag.",
       width: 1125,
+      focus: "center 80%",
       height: 2000,
     },
     {

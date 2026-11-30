@@ -7,7 +7,13 @@ import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
 import { sachsenring2026 } from "@/lib/hobbies/sachsenring-2026";
 
-const [, paddock, , , podium] = sachsenring2026.photos;
+const photo = (name: string) => {
+  const found = sachsenring2026.photos.find((p) => p.src.endsWith(`/${name}.webp`));
+  if (!found) throw new Error(`Missing Sachsenring photo: ${name}`);
+  return found;
+};
+const paddock = photo("paddock");
+const podium = photo("sprint-podium");
 
 const hobbies: {
   icon: typeof Bike;

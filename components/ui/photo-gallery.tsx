@@ -11,6 +11,8 @@ export interface GalleryPhoto {
   caption?: string;
   width: number;
   height: number;
+  /** CSS object-position for the cropped grid tile, e.g. "center 70%". */
+  focus?: string;
 }
 
 interface PhotoGalleryProps {
@@ -19,9 +21,11 @@ interface PhotoGalleryProps {
 }
 
 /**
- * Masonry-style photo grid that keeps each photo's own aspect ratio
- * (mixed portrait/landscape phone shots). Clicking a photo opens it in a
- * native <dialog> lightbox with keyboard (←/→/Esc) and swipe navigation.
+ * Even photo grid for mixed phone shots: portrait photos are cropped to 3:4,
+ * landscape photos span two columns and fill the row height. On a 4-column
+ * grid, rows come out flush when each row holds two portraits and one
+ * landscape, so order the photos accordingly. Clicking a photo opens the
+ * uncropped image in a native <dialog> lightbox (←/→/Esc, swipe).
  */
 export function PhotoGallery({ photos, className }: PhotoGalleryProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -59,37 +63,60 @@ export function PhotoGallery({ photos, className }: PhotoGalleryProps) {
 
   return (
     <>
-      <div className={cn("columns-1 gap-6 sm:columns-2 lg:columns-3", className)}>
-        {photos.map((photo, i) => (
-          <figure key={photo.src} className="mb-6 break-inside-avoid space-y-3">
-            <button
-              type="button"
-              onClick={() => open(i)}
-              className="group relative block w-full cursor-zoom-in overflow-hidden border border-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              aria-label={`Foto vergrößern: ${photo.alt}`}
+      <div
+        className={cn(
+          "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4",
+          className
+        )}
+      >
+        {photos.map((photo, i) => {
+          const landscape = photo.width > photo.height;
+          return (
+            <figure
+              key={photo.src}
+              className={cn(
+                "flex flex-col gap-3",
+                landscape && "sm:col-span-2"
+              )}
             >
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
-                className="h-auto w-full transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-              />
-              <span className="absolute right-3 bottom-3 flex h-8 w-8 items-center justify-center bg-background/80 text-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                <Expand size={14} />
-              </span>
-            </button>
-            {photo.caption && (
-              <figcaption className="font-mono text-xs leading-relaxed text-muted">
-                <span className="text-accent">
-                  {String(i + 1).padStart(2, "0")}
-                </span>{" "}
-                {photo.caption}
-              </figcaption>
-            )}
-          </figure>
-        ))}
+              <button
+                type="button"
+                onClick={() => open(i)}
+                className={cn(
+                  "group relative block w-full cursor-zoom-in overflow-hidden border border-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                  landscape
+                    ? "aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:flex-1"
+                    : "aspect-[3/4]"
+                )}
+                aria-label={`Foto vergrößern: ${photo.alt}`}
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes={
+                    landscape
+                      ? "(max-width: 640px) 100vw, 600px"
+                      : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
+                  }
+                  style={{ objectPosition: photo.focus ?? "center" }}
+                  className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                />
+                <span className="absolute right-3 bottom-3 flex h-8 w-8 items-center justify-center bg-background/80 text-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <Expand size={14} />
+                </span>
+              </button>
+              {photo.caption && (
+                <figcaption className="line-clamp-2 min-h-[3.25em] font-mono text-xs leading-relaxed text-muted">
+                  <span className="text-accent">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>{" "}
+                  {photo.caption}
+                </figcaption>
+              )}
+            </figure>
+          );
+        })}
       </div>
 
       <dialog
