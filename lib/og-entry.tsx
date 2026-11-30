@@ -33,8 +33,19 @@ export async function entryOgImage(entry: Entry) {
 
       {/* Sender: MK mark and name */}
       <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- rendered by ImageResponse */}
-        <img src={logo} width={52} height={52} alt="" />
+        {/* Framed like an app icon so the mark doesn't melt into the background. */}
+        <div
+          style={{
+            display: "flex",
+            padding: 1,
+            borderRadius: 12,
+            border: `2px solid ${ogColors.accent20}`,
+            boxShadow: `0 0 24px ${ogColors.accent10}`,
+          }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- rendered by ImageResponse */}
+          <img src={logo} width={56} height={56} alt="" />
+        </div>
         <span
           style={{
             fontFamily: ogFonts.mono,
