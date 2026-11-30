@@ -31,9 +31,6 @@ export const metadata: Metadata = {
     template: `%s — ${site.name}`,
   },
   description: `${site.name} — Softwareengineer & Anwendungsentwickler aus Grafenau. Portfolio mit Case Studies, Werdegang und Hobbies.`,
-  icons: {
-    icon: "/favicon.svg",
-  },
 };
 
 export default function RootLayout({
