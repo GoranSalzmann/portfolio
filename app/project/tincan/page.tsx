@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
+import { EntryHero } from "@/components/entry/entry-hero";
+import { EntryNav } from "@/components/entry/entry-nav";
+import { GallerySection } from "@/components/entry/gallery-section";
+import { FactSheet, ProseSection } from "@/components/entry/prose-section";
 import { ProjectArchitecture } from "@/components/project/project-architecture";
 import { ProjectDecisions } from "@/components/project/project-decisions";
 import { ProjectFeatures } from "@/components/project/project-features";
-import { ProjectGallery } from "@/components/project/project-gallery";
-import { ProjectHero } from "@/components/project/project-hero";
 import { ProjectHistory } from "@/components/project/project-history";
-import { ProjectNav } from "@/components/project/project-nav";
-import { ProjectOverview } from "@/components/project/project-overview";
 import { ProjectProcess } from "@/components/project/project-process";
 import { ProjectScreens } from "@/components/project/project-screens";
 import { ProjectShowcase } from "@/components/project/project-showcase";
@@ -15,71 +15,44 @@ import { Container } from "@/components/ui/container";
 import { QuoteBlock } from "@/components/ui/quote-block";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
+import { entryMetadata } from "@/lib/entry";
+import { TINCAN_IMG as IMG, tincan } from "@/lib/projects/tincan";
 
-const REPO = "https://github.com/GoranSalzmann/TinCan";
-const IMG = "/projects/tincan";
-
-export const metadata: Metadata = {
-  title: "Tin Can — Mike Karl",
-  description:
-    "Selbst gehosteter Voice-, Video- und Text-Chat für Freundeskreise: TypeScript, React, Fastify, LiveKit und SQLite. Von den Design-Docs bis Version 2.1 in drei Wochen.",
-  openGraph: {
-    title: "Tin Can — selbst gehosteter Voice- & Text-Chat",
-    description:
-      "Case Study: Architektur, Tech Stack und Entwicklungsprozess von Tin Can.",
-    images: [{ url: `${IMG}/voice-call.webp`, width: 2400, height: 1440 }],
-  },
-};
+export const metadata: Metadata = entryMetadata(tincan);
 
 export default function TinCanPage() {
   return (
     <main className="min-h-screen bg-background">
-      <ProjectHero
-        title="Tin Can"
-        subtitle="Selbst gehosteter Voice-, Video- und Text-Chat"
-        tags={[
-          "TypeScript",
-          "React",
-          "Fastify",
-          "LiveKit / WebRTC",
-          "SQLite",
-          "Docker",
-        ]}
-        year="2026"
-        duration="3 Wochen bis v2.1"
-        status="v2.1 · im Einsatz"
-        links={[
-          { label: "Quellcode auf GitHub", href: REPO },
-          { label: "Changelog", href: `${REPO}/blob/main/CHANGELOG.md` },
-        ]}
-      />
+      <EntryHero entry={tincan} />
 
       <ProjectShowcase
-        src={`${IMG}/voice-call.webp`}
-        alt="Tin Can im Browser: Voice-Channel Lounge mit vier Personen, Ende-zu-Ende-verschlüsselt, eine Person teilt ihren Bildschirm mit Quellcode"
-        width={2400}
-        height={1440}
+        {...tincan.showcase}
         url="localhost:5173/channels/lounge"
         caption="Voice-Channel mit Bildschirmübertragung, Ende-zu-Ende-verschlüsselt. Aufgenommen auf einer frischen Testinstanz mit Demo-Daten."
       />
 
-      <ProjectOverview
+      <ProseSection
+        title="Das Projekt"
         paragraphs={[
           "Tin Can ist ein Chat-Server, den man selbst betreibt: Text-Channels, Voice-Channels, Kamera und Bildschirmübertragung, alles im Browser. Gedacht für eine Gruppe von Leuten, die sich kennen – Freundeskreis, Verein, kleines Team oder Gaming-Community. Man installiert es mit Docker auf einem eigenen Server, verschickt einen Einladungslink, und alle nutzen es als normalen Browser-Tab oder als installierte Web-App.",
           "Die Motivation war simpel: Nachrichten, Dateien und Gesprächsdaten sollen auf einem Server liegen, den man selbst kontrolliert – und der Betreiber entscheidet, wer dabei ist und wer was darf. Tin Can versucht nicht, Discord in Discords Größenordnung zu ersetzen, sondern ein paar Dutzend Leute gleichzeitig sauber zu bedienen, betrieben von einer Person mit einem Linux-Server.",
           "Das Projekt läuft produktiv auf meinem eigenen Server mit meinem Freundeskreis. Es ist freie Software unter AGPL-3.0, mit Release-Pipeline, automatischem Deployment und Dokumentation für andere Betreiber.",
         ]}
-        facts={[
-          {
-            label: "Rolle",
-            value: "Konzept, Architektur, Produktentscheidungen, Betrieb",
-          },
-          { label: "Zeitraum", value: "27.10. – 16.11.2026" },
-          { label: "Releases", value: "14 (v1.0.0 bis v2.1.0)" },
-          { label: "Plattform", value: "Browser & installierbare PWA" },
-          { label: "Deployment", value: "Docker Compose, Caddy, eigener VPS" },
-          { label: "Lizenz", value: "AGPL-3.0-or-later" },
-        ]}
+        aside={
+          <FactSheet
+            facts={[
+              {
+                label: "Rolle",
+                value: "Konzept, Architektur, Produktentscheidungen, Betrieb",
+              },
+              { label: "Zeitraum", value: "27.10. – 16.11.2026" },
+              { label: "Releases", value: "14 (v1.0.0 bis v2.1.0)" },
+              { label: "Plattform", value: "Browser & installierbare PWA" },
+              { label: "Deployment", value: "Docker Compose, Caddy, eigener VPS" },
+              { label: "Lizenz", value: "AGPL-3.0-or-later" },
+            ]}
+          />
+        }
       />
 
       <ProjectFeatures
@@ -519,63 +492,83 @@ export default function TinCanPage() {
         }}
       />
 
-      <ProjectGallery
+      <GallerySection
         label="07 / Themes"
         title="Sieben Themes, nicht nur sieben Farben"
         intro="Seit v2.1 ändert ein Theme Schrift, Ecken, Schatten und die Form der Panels – jeweils in Hell und Dunkel, Hochkontrast bleibt eigenständig."
+        layout="grid"
         aspect="screen"
         variant="surface"
-        images={[
+        photos={[
           {
             src: `${IMG}/theme-phosphor.webp`,
+            width: 1200,
+            height: 720,
             alt: "Theme Phosphor: grünes Terminal mit Scanlines",
             caption: "Phosphor · Dunkel",
           },
           {
             src: `${IMG}/theme-synthwave.webp`,
+            width: 1200,
+            height: 720,
             alt: "Theme Synthwave: Neonpink auf Indigo",
             caption: "Synthwave · Dunkel",
           },
           {
             src: `${IMG}/theme-broadsheet.webp`,
+            width: 1200,
+            height: 720,
             alt: "Theme Broadsheet: Zeitungslook mit Serifenschrift",
             caption: "Broadsheet · Hell",
           },
           {
             src: `${IMG}/theme-fjord.webp`,
+            width: 1200,
+            height: 720,
             alt: "Theme Fjord: kühles Blaugrau",
             caption: "Fjord · Hell",
           },
           {
             src: `${IMG}/theme-brutalist.webp`,
+            width: 1200,
+            height: 720,
             alt: "Theme Brutalist: dicke schwarze Linien und harte Schatten",
             caption: "Brutalist · Hell",
           },
           {
             src: `${IMG}/theme-marshmallow.webp`,
+            width: 1200,
+            height: 720,
             alt: "Theme Marshmallow: Pastell und runde Ecken",
             caption: "Marshmallow · Hell",
           },
         ]}
       />
 
-      <ProjectGallery
+      <GallerySection
         label="08 / Einstellungen"
         title="Details, die man im Alltag merkt"
+        layout="grid"
         aspect="screen"
-        images={[
+        photos={[
           {
             src: `${IMG}/settings-appearance.webp`,
+            width: 2000,
+            height: 1200,
             alt: "Einstellungen: Darstellung mit Theme-Auswahl als Bildkarten",
             caption: "Darstellung: Themes und Modus",
           },
           {
             src: `${IMG}/settings-voice.webp`,
+            width: 2000,
+            height: 1200,
             alt: "Einstellungen: Voice und Audio mit Geräten, Mikrofontest und Soundprofilen",
             caption: "Voice & Audio: Mikrofontest und Soundprofile",
           },
           {
             src: `${IMG}/login.webp`,
+            width: 1600,
+            height: 960,
             alt: "Login-Seite der Instanz Werkstatt mit Punktraster",
             caption: "Login mit dem Namen der eigenen Instanz",
           },
@@ -654,7 +647,7 @@ export default function TinCanPage() {
         </Container>
       </Section>
 
-      <ProjectNav />
+      <EntryNav entry={tincan} />
     </main>
   );
 }

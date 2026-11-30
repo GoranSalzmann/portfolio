@@ -1,55 +1,40 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { entryHref, type Entry, type Photo } from "@/lib/entry";
 
-interface FeatureImage {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-}
-
-interface HobbyFeatureProps {
-  href: string;
-  kicker: string;
-  title: string;
-  description: string;
-  meta: string;
+interface AlbumCardProps {
+  entry: Entry;
   /** First image is shown large, the next two stacked beside it. */
-  images: [FeatureImage, FeatureImage, FeatureImage];
+  images: [Photo, Photo, Photo];
+  cta?: string;
 }
 
-export function HobbyFeature({
-  href,
-  kicker,
-  title,
-  description,
-  meta,
-  images,
-}: HobbyFeatureProps) {
+/** Home-page feature card for a photo album: text left, collage right. */
+export function AlbumCard({ entry, images, cta = "Fotos ansehen" }: AlbumCardProps) {
   const [main, ...side] = images;
 
   return (
     <Link
-      href={href}
+      href={entryHref(entry)}
       className="group grid grid-cols-1 border border-border transition-colors hover:border-accent/40 lg:grid-cols-[2fr_3fr]"
     >
       <div className="flex flex-col justify-between gap-8 p-8 md:p-10">
         <div className="space-y-4">
           <p className="font-mono text-xs uppercase tracking-[0.1em] text-accent">
-            {kicker}
+            {entry.label}
           </p>
           <h3 className="font-display text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-            {title}
+            {entry.title}
           </h3>
-          <p className="leading-relaxed text-muted">{description}</p>
+          <p className="leading-relaxed text-muted">{entry.summary}</p>
         </div>
         <div className="space-y-4">
           <p className="font-mono text-xs uppercase tracking-wider text-muted">
-            {meta}
+            {entry.facts.map((fact) => fact.value).join(" · ")}
           </p>
           <span className="inline-flex items-center gap-2 font-display font-medium text-accent">
-            Fotos ansehen
+            {cta}
             <ArrowRight
               size={16}
               className="transition-transform group-hover:translate-x-1"

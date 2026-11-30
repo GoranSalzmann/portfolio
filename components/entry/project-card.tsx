@@ -3,29 +3,26 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { ChipList } from "@/components/ui/chip";
 import { cn } from "@/lib/cn";
+import { entryHref, type Entry } from "@/lib/entry";
 
 interface ProjectCardProps {
-  title: string;
-  description: string;
-  image: string;
-  tags: string[];
-  href: string;
+  entry: Entry;
   caseStudyLabel?: string;
+  /** How many of the entry's tags fit on the card. */
+  maxTags?: number;
   className?: string;
 }
 
+/** Home-page card for a project: cover on top, hover overlay. */
 export function ProjectCard({
-  title,
-  description,
-  image,
-  tags,
-  href,
+  entry,
   caseStudyLabel = "Case Study",
+  maxTags = 4,
   className,
 }: ProjectCardProps) {
   return (
     <Link
-      href={href}
+      href={entryHref(entry)}
       className={cn(
         "group block overflow-hidden border border-border bg-background transition-colors duration-300 hover:border-accent/50",
         className
@@ -33,8 +30,8 @@ export function ProjectCard({
     >
       <div className="relative aspect-[4/3] overflow-hidden">
         <Image
-          src={image}
-          alt={title}
+          src={entry.cover.src}
+          alt={entry.cover.alt}
           fill
           sizes="(max-width: 768px) 100vw, 33vw"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
@@ -50,12 +47,12 @@ export function ProjectCard({
         </div>
       </div>
       <div className="space-y-4 p-6">
-        <ChipList items={tags} />
+        <ChipList items={entry.tags.slice(0, maxTags)} />
         <h3 className="font-display text-xl font-semibold tracking-tight text-foreground">
-          {title}
+          {entry.title}
         </h3>
         <p className="text-sm leading-relaxed text-muted">
-          {description}
+          {entry.summary}
         </p>
       </div>
     </Link>
