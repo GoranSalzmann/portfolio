@@ -1,4 +1,5 @@
 import { Container } from "@/components/ui/container";
+import { ProjectCard } from "@/components/ui/project-card";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
 
@@ -8,27 +9,28 @@ export function ProjectsSection() {
       <Container>
         <SectionHeader
           label="03 / Ausgewählte Projekte"
-          subtitle="Ausgewählte Arbeiten folgen in Kürze."
+          subtitle="Case Studies mit Architektur, Tech Stack und Entstehungsgeschichte."
           className="mb-12"
         />
-        <div className="border border-border bg-background px-8 py-16 text-center md:py-24">
-          <p className="font-mono text-sm uppercase tracking-[0.1em] text-accent">
-            Coming Soon
-          </p>
-          <h3 className="mt-6 font-display text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
-            Projekte in Vorbereitung
-          </h3>
-          <div className="mt-6 flex items-center justify-center gap-4">
-            <div className="h-px w-[60px] bg-accent" />
-            <p className="font-mono text-xs uppercase tracking-wider text-muted md:text-sm">
-              Bald verfügbar
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <ProjectCard
+            title="Tin Can"
+            description="Selbst gehosteter Voice-, Video- und Text-Chat für Freundeskreise – mit Ende-zu-Ende-verschlüsselten Anrufen, Bildschirmübertragung und eigener Release-Pipeline. Von den Design-Docs bis v2.1 in drei Wochen."
+            image="/projects/tincan/voice-call.webp"
+            tags={["TypeScript", "React", "LiveKit", "Self-Hosting"]}
+            href="/project/tincan"
+          />
+          <div className="flex flex-col items-center justify-center border border-dashed border-border bg-background px-8 py-16 text-center">
+            <p className="font-mono text-sm uppercase tracking-[0.1em] text-accent">
+              Coming Soon
             </p>
-            <div className="h-px w-[60px] bg-accent" />
+            <h3 className="mt-6 font-display text-xl font-semibold tracking-tight text-foreground">
+              Weitere Projekte in Vorbereitung
+            </h3>
+            <p className="mx-auto mt-4 max-w-xs text-sm leading-relaxed text-muted">
+              Weitere Case Studies erscheinen hier, sobald sie bereit sind.
+            </p>
           </div>
-          <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-muted">
-            Case Studies zu ausgewählten Arbeiten erscheinen hier, sobald sie
-            bereit sind.
-          </p>
         </div>
       </Container>
     </Section>
