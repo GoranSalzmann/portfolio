@@ -1,6 +1,4 @@
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
-import { SectionHeader } from "@/components/ui/section-header";
+import { ContentSection } from "@/components/ui/content-section";
 
 interface StackItem {
   name: string;
@@ -27,32 +25,28 @@ export function ProjectTechStack({
   groups,
 }: ProjectTechStackProps) {
   return (
-    <Section variant="surface">
-      <Container className="space-y-12">
-        <SectionHeader label={label} title={title} subtitle={intro} />
-
-        <div className="grid grid-cols-1 gap-px border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
-          {groups.map((group) => (
-            <div key={group.title} className="space-y-5 bg-surface p-6">
-              <h3 className="font-mono text-xs uppercase tracking-[0.1em] text-accent">
-                {group.title}
-              </h3>
-              <ul className="space-y-4">
-                {group.items.map((item) => (
-                  <li key={item.name}>
-                    <p className="font-display font-medium text-foreground">
-                      {item.name}
-                    </p>
-                    <p className="text-sm leading-relaxed text-muted">
-                      {item.note}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </Container>
-    </Section>
+    <ContentSection variant="surface" label={label} title={title} intro={intro}>
+      <div className="grid grid-cols-1 gap-px border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
+        {groups.map((group) => (
+          <div key={group.title} className="space-y-5 bg-surface p-6">
+            <h3 className="font-mono text-xs uppercase tracking-[0.1em] text-accent">
+              {group.title}
+            </h3>
+            <ul className="space-y-4">
+              {group.items.map((item) => (
+                <li key={item.name}>
+                  <p className="font-display font-medium text-foreground">
+                    {item.name}
+                  </p>
+                  <p className="text-sm leading-relaxed text-muted">
+                    {item.note}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </ContentSection>
   );
 }

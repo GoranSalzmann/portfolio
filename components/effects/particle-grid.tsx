@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/cn";
+import { useReducedMotion } from "@/lib/use-media-query";
 
 interface Particle {
   x: number;
@@ -15,12 +16,9 @@ export function ParticleGrid({ className }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const mouseRef = useRef({ x: -1000, y: -1000 });
   const animRef = useRef(0);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
     if (reducedMotion) return;
 
     const canvas = canvasRef.current;
@@ -28,6 +26,11 @@ export function ParticleGrid({ className }: { className?: string }) {
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
+    // Same accent as the rest of the site; alpha is applied per particle.
+    const accent = getComputedStyle(document.documentElement)
+      .getPropertyValue("--color-accent")
+      .trim();
 
     let particles: Particle[] = [];
     let time = 0;
@@ -96,7 +99,8 @@ export function ParticleGrid({ className }: { className?: string }) {
 
         ctx.beginPath();
         ctx.arc(px, py, p.size * sizeMult, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(232, 97, 1, ${alpha})`;
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = accent;
         ctx.fill();
       }
 
@@ -133,7 +137,7 @@ export function ParticleGrid({ className }: { className?: string }) {
         canvas.removeEventListener("mouseleave", handleMouseLeave);
       }
     };
-  }, []);
+  }, [reducedMotion]);
 
   return (
     <div
@@ -141,7 +145,7 @@ export function ParticleGrid({ className }: { className?: string }) {
       aria-hidden="true"
     >
       <div
-        className="absolute inset-0 hidden bg-[radial-gradient(ellipse_at_50%_50%,rgba(232,97,1,0.15)_0%,transparent_70%)] motion-reduce:block"
+        className="absolute inset-0 hidden bg-[radial-gradient(ellipse_at_50%_50%,color-mix(in_srgb,var(--color-accent)_15%,transparent)_0%,transparent_70%)] motion-reduce:block"
       />
       <canvas
         ref={canvasRef}

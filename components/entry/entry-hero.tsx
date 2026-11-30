@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { ChipList } from "@/components/ui/chip";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -46,16 +47,15 @@ export function EntryHero({ entry }: EntryHeroProps) {
           {links && links.length > 0 && (
             <div className="flex flex-wrap gap-3">
               {links.map((link) => (
-                <a
+                <Button
                   key={link.href}
                   href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-border px-4 py-2 font-display text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+                  variant="outline"
+                  size="sm"
                 >
                   {link.label}
                   <ArrowUpRight size={14} />
-                </a>
+                </Button>
               ))}
             </div>
           )}
@@ -93,7 +93,7 @@ function FactStrip({ facts, className }: { facts: Fact[]; className?: string }) 
     >
       {facts.map((fact) => (
         <div key={fact.label} className="space-y-1 bg-surface px-5 py-4">
-          <dt className="font-mono text-xs uppercase tracking-wider text-muted">
+          <dt className="meta-label">
             {fact.label}
           </dt>
           <dd className="font-display text-sm font-medium text-foreground">

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Home } from "lucide-react";
+import { GlowBackdrop } from "@/components/effects/glow-backdrop";
+import { AccentDivider } from "@/components/ui/accent-divider";
 import { Button } from "@/components/ui/button";
 import { CodeBlock } from "@/components/ui/code-block";
 import { Container } from "@/components/ui/container";
@@ -13,20 +15,7 @@ export default function NotFound() {
 
   return (
     <main className="relative flex min-h-screen items-center overflow-hidden bg-background">
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse at 50% 30%, rgba(232,97,1,0.06) 0%, transparent 55%)",
-        }}
-      />
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(to bottom, transparent 60%, var(--color-background) 100%)",
-        }}
-      />
+      <GlowBackdrop at="30%" strength={6} fadeFrom="60%" />
 
       <section className="relative z-10 w-full px-[5vw] pb-24 pt-32">
         <Container className="max-w-[640px] space-y-8 text-center">
@@ -39,13 +28,9 @@ export default function NotFound() {
             404
           </h1>
 
-          <div className="flex items-center justify-center gap-4">
-            <div className="h-px w-[60px] bg-accent" />
-            <p className="font-mono text-xs uppercase tracking-wider text-muted md:text-sm">
-              Not Found
-            </p>
-            <div className="h-px w-[60px] bg-accent" />
-          </div>
+          <AccentDivider both>
+            <p className="meta-label md:text-sm">Not Found</p>
+          </AccentDivider>
 
           <p className="text-lg leading-relaxed text-muted">
             Die angeforderte Route existiert nicht oder wurde verschoben.
@@ -73,7 +58,7 @@ export default function NotFound() {
           </div>
 
           <div className="space-y-4 pt-4">
-            <p className="font-mono text-xs uppercase tracking-wider text-muted">
+            <p className="meta-label">
               Oder schau dich um:
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">

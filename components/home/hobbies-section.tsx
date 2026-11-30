@@ -2,29 +2,27 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { AlbumCard } from "@/components/entry/album-card";
 import { Card } from "@/components/ui/card";
+import { ComingSoon } from "@/components/ui/coming-soon";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
 import { entryHref } from "@/lib/entry";
 import { featuredHobbyEntry as featured, hobbies } from "@/lib/hobbies";
+import { sectionLabel } from "@/lib/site";
 
 export function HobbiesSection() {
   return (
     <Section id="hobbies">
       <Container>
         <SectionHeader
-          label="03 / Hobbies"
+          label={sectionLabel("hobbies")}
           subtitle="Was ich außerhalb des Terminals mache."
           className="mb-8"
         />
         <AlbumCard entry={featured} images={featured.highlights} />
-        <div className="mt-8 mb-8 flex items-center justify-center gap-4 border border-border px-6 py-4">
-          <div className="h-px w-[40px] bg-accent" />
-          <p className="font-mono text-xs uppercase tracking-wider text-muted">
-            Bilder zu Astrofotografie &amp; 3D-Printing folgen
-          </p>
-          <div className="h-px w-[40px] bg-accent" />
-        </div>
+        <ComingSoon variant="strip" className="my-8">
+          Bilder zu Astrofotografie &amp; 3D-Printing folgen
+        </ComingSoon>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {hobbies.map((hobby) => (
             <Card key={hobby.title} hover className="space-y-6 p-8">

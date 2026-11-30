@@ -3,17 +3,13 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Mail, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { GithubIcon, LinkedInIcon } from "@/components/ui/icons";
-import { navLinks, site, socialLinks } from "@/lib/site";
+import { SocialLinks } from "@/components/layout/social-links";
+import { navLinks, site } from "@/lib/site";
 import { cn } from "@/lib/cn";
-
-const iconMap = {
-  github: GithubIcon,
-  linkedin: LinkedInIcon,
-  mail: Mail,
-};
+import { pad2 } from "@/lib/format";
+import { useMediaQuery } from "@/lib/use-media-query";
 
 function getSectionId(href: string) {
   const hash = href.split("#")[1];
@@ -98,14 +94,10 @@ function MobileNav({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onOpenChange]);
 
+  const isDesktop = useMediaQuery("(min-width: 768px)");
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 768px)");
-    const closeOnDesktop = (event: MediaQueryListEvent) => {
-      if (event.matches) onOpenChange(false);
-    };
-    media.addEventListener("change", closeOnDesktop);
-    return () => media.removeEventListener("change", closeOnDesktop);
-  }, [onOpenChange]);
+    if (isDesktop) onOpenChange(false);
+  }, [isDesktop, onOpenChange]);
 
   return (
     <>
@@ -166,7 +158,7 @@ function MobileNav({
                     )}
                   >
                     <span className="font-mono text-xs tracking-[0.18em] text-accent">
-                      {String(index + 1).padStart(2, "0")}
+                      {pad2(index + 1)}
                     </span>
                     <span className="font-display text-[clamp(1.75rem,7vw,2.5rem)] font-semibold leading-none tracking-tight">
                       {link.label}
@@ -180,26 +172,7 @@ function MobileNav({
 
         <div className="mt-auto border-t border-border/50 px-[5vw] pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6">
           <div className="flex items-center justify-between gap-6">
-            <div className="flex items-center gap-5">
-              {socialLinks.map((link) => {
-                const Icon = iconMap[link.icon];
-                return (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target={link.icon !== "mail" ? "_blank" : undefined}
-                    rel={
-                      link.icon !== "mail" ? "noopener noreferrer" : undefined
-                    }
-                    aria-label={link.label}
-                    tabIndex={open ? 0 : -1}
-                    className="text-muted transition-colors hover:text-accent"
-                  >
-                    <Icon size={20} />
-                  </a>
-                );
-              })}
-            </div>
+            <SocialLinks iconSize={20} hidden={!open} className="gap-5" />
             <p className="font-mono text-xs tracking-wider text-muted">
               {site.location}
             </p>
@@ -288,21 +261,7 @@ export function Header() {
             ))}
           </ul>
           <div className="flex items-center gap-4 border-l border-border pl-6">
-            {socialLinks.map((link) => {
-              const Icon = iconMap[link.icon];
-              return (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target={link.icon !== "mail" ? "_blank" : undefined}
-                  rel={link.icon !== "mail" ? "noopener noreferrer" : undefined}
-                  aria-label={link.label}
-                  className="text-muted transition-colors hover:text-accent"
-                >
-                  <Icon size={18} />
-                </a>
-              );
-            })}
+            <SocialLinks className="gap-4" />
             <ThemeToggle />
           </div>
         </div>

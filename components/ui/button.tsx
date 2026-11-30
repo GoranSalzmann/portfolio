@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { SmartLink } from "@/components/ui/smart-link";
 import { cn } from "@/lib/cn";
 
 interface ButtonProps {
@@ -6,6 +6,7 @@ interface ButtonProps {
   href?: string;
   onClick?: () => void;
   variant?: "primary" | "outline";
+  size?: "md" | "sm";
   className?: string;
   type?: "button" | "submit";
 }
@@ -15,11 +16,14 @@ export function Button({
   href,
   onClick,
   variant = "primary",
+  size = "md",
   className,
   type = "button",
 }: ButtonProps) {
   const styles = cn(
-    "inline-flex items-center gap-2 px-6 py-3 font-display font-medium transition-colors",
+    "inline-flex items-center gap-2 font-display font-medium transition-colors",
+    size === "md" && "px-6 py-3",
+    size === "sm" && "px-4 py-2 text-sm",
     variant === "primary" &&
       "bg-accent text-on-accent hover:bg-accent-hover",
     variant === "outline" &&
@@ -28,18 +32,10 @@ export function Button({
   );
 
   if (href) {
-    const isExternal = href.startsWith("http") || href.startsWith("mailto:");
-    if (isExternal) {
-      return (
-        <a href={href} className={styles}>
-          {children}
-        </a>
-      );
-    }
     return (
-      <Link href={href} className={styles}>
+      <SmartLink href={href} className={styles}>
         {children}
-      </Link>
+      </SmartLink>
     );
   }
 

@@ -23,7 +23,7 @@ export function StatGrid({ stats, className }: StatGridProps) {
           <p className="font-display text-2xl font-bold text-accent md:text-3xl">
             {stat.value}
           </p>
-          <p className="font-mono text-xs uppercase tracking-wider text-muted">
+          <p className="meta-label">
             {stat.label}
           </p>
         </div>

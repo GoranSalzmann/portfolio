@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import type { Photo } from "@/lib/entry";
+import { pad2 } from "@/lib/format";
 
 interface PhotoGalleryProps {
   photos: Photo[];
@@ -139,7 +140,7 @@ export function PhotoGallery({
               masonry && "md:line-clamp-2 md:min-h-[3.25em]"
             )}
           >
-            <span className="text-accent">{String(i + 1).padStart(2, "0")}</span>{" "}
+            <span className="text-accent">{pad2(i + 1)}</span>{" "}
             {photo.caption}
           </figcaption>
         )}
@@ -205,9 +206,9 @@ export function PhotoGallery({
             <div className="flex items-center justify-between px-4 py-3 font-mono text-xs uppercase tracking-wider text-stone md:px-6">
               <span>
                 <span className="text-amber">
-                  {String(index + 1).padStart(2, "0")}
+                  {pad2(index + 1)}
                 </span>{" "}
-                / {String(photos.length).padStart(2, "0")}
+                / {pad2(photos.length)}
               </span>
               <button
                 type="button"

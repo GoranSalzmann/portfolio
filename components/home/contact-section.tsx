@@ -3,14 +3,15 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
-import { site } from "@/lib/site";
+import { SectionHeader } from "@/components/ui/section-header";
+import { sectionLabel, site } from "@/lib/site";
 
 export function ContactSection() {
   return (
     <Section id="contact">
       <Container>
         <div className="max-w-2xl space-y-8">
-          <h2 className="section-label">05 / Kontakt</h2>
+          <SectionHeader label={sectionLabel("contact")} />
           <p className="text-lg leading-relaxed text-muted">
             Ich suche den Einstieg als Softwareengineer und bringe gerne
             Kenntnisse für saubere, skalierbare Lösungen in innovative

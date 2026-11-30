@@ -20,7 +20,7 @@ export function PhoneFrame({
   return (
     <figure
       className={cn(
-        "relative mx-auto w-full max-w-[280px] rounded-[2.25rem] border border-border bg-surface p-2.5 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.6)]",
+        "relative mx-auto w-full max-w-[280px] rounded-[2.25rem] border border-border bg-surface p-2.5 shadow-frame",
         className
       )}
     >

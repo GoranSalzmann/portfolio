@@ -31,7 +31,7 @@ export function ComparisonBar({
   return (
     <div className={cn("space-y-3", className)}>
       <div className="flex items-baseline justify-between gap-4">
-        <p className="font-mono text-xs uppercase tracking-wider text-muted">
+        <p className="meta-label">
           {label}
         </p>
         <p className="font-mono text-[0.7rem] text-muted">

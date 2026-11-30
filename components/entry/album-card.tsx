@@ -30,7 +30,7 @@ export function AlbumCard({ entry, images, cta = "Fotos ansehen" }: AlbumCardPro
           <p className="leading-relaxed text-muted">{entry.summary}</p>
         </div>
         <div className="space-y-4">
-          <p className="font-mono text-xs uppercase tracking-wider text-muted">
+          <p className="meta-label">
             {entry.facts.map((fact) => fact.value).join(" · ")}
           </p>
           <span className="inline-flex items-center gap-2 font-display font-medium text-accent">

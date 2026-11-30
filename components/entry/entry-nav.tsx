@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { cn } from "@/lib/cn";
@@ -9,9 +9,6 @@ import { entryHref, entryKinds, type Entry } from "@/lib/entry";
 interface EntryNavProps {
   entry: Pick<Entry, "kind" | "slug">;
 }
-
-const linkClass =
-  "inline-flex items-center gap-3 border border-border px-6 py-3 text-foreground transition-colors hover:border-accent hover:text-accent";
 
 /** Footer navigation: previous/next entry of the same kind, else back. */
 export function EntryNav({ entry }: EntryNavProps) {
@@ -27,30 +24,30 @@ export function EntryNav({ entry }: EntryNavProps) {
         )}
       >
         {prev ? (
-          <Link href={entryHref(prev)} className={linkClass}>
+          <Button href={entryHref(prev)} variant="outline" className="gap-3">
             <ArrowLeft size={16} />
             <div className="text-left">
-              <p className="mb-0.5 text-xs text-muted">{kind.prevLabel}</p>
-              <p className="font-display text-sm font-medium">{prev.title}</p>
+              <p className="mb-0.5 font-body text-xs font-normal text-muted">{kind.prevLabel}</p>
+              <p className="text-sm">{prev.title}</p>
             </div>
-          </Link>
+          </Button>
         ) : (
-          <Link href={kind.indexHref} className={linkClass}>
+          <Button href={kind.indexHref} variant="outline" className="gap-3">
             <ArrowLeft size={16} />
-            <span className="font-display text-sm font-medium">
+            <span className="text-sm">
               {kind.allLabel}
             </span>
-          </Link>
+          </Button>
         )}
 
         {next && (
-          <Link href={entryHref(next)} className={linkClass}>
+          <Button href={entryHref(next)} variant="outline" className="gap-3">
             <div className="text-right">
-              <p className="mb-0.5 text-xs text-muted">{kind.nextLabel}</p>
-              <p className="font-display text-sm font-medium">{next.title}</p>
+              <p className="mb-0.5 font-body text-xs font-normal text-muted">{kind.nextLabel}</p>
+              <p className="text-sm">{next.title}</p>
             </div>
             <ArrowRight size={16} />
-          </Link>
+          </Button>
         )}
       </Container>
     </Section>

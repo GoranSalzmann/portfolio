@@ -1,6 +1,5 @@
-import { Container } from "@/components/ui/container";
+import { ContentSection } from "@/components/ui/content-section";
 import { FeatureGrid } from "@/components/ui/feature-grid";
-import { Section } from "@/components/ui/section";
 import { StatGrid } from "@/components/ui/stat-grid";
 
 interface Feature {
@@ -25,14 +24,13 @@ export function ProjectFeatures({
   stats,
 }: ProjectFeaturesProps) {
   return (
-    <Section variant="surface">
-      <Container className="max-w-[800px] space-y-12">
-        <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-          {title}
-        </h2>
-        <FeatureGrid features={features} />
-        <StatGrid stats={stats} />
-      </Container>
-    </Section>
+    <ContentSection
+      variant="surface"
+      title={title}
+      containerClassName="max-w-[800px]"
+    >
+      <FeatureGrid features={features} />
+      <StatGrid stats={stats} />
+    </ContentSection>
   );
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { site } from "@/lib/site";
 
 /** An image with known dimensions; used for covers, heroes and galleries. */
 export interface Photo {
@@ -79,7 +78,7 @@ export const entryHref = (entry: Pick<Entry, "kind" | "slug">) =>
 export function entryMetadata(entry: Entry): Metadata {
   const image = entry.hero ?? entry.cover;
   return {
-    title: `${entry.seo.title ?? entry.title} — ${site.name}`,
+    title: entry.seo.title ?? entry.title,
     description: entry.seo.description,
     openGraph: {
       title: entry.seo.ogTitle ?? entry.title,

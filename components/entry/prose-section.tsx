@@ -63,7 +63,7 @@ export function FactSheet({ title = "Steckbrief", facts }: FactSheetProps) {
             key={fact.label}
             className="grid grid-cols-[7.5rem_1fr] gap-4 px-6 py-3.5"
           >
-            <dt className="font-mono text-xs uppercase tracking-wider text-muted">
+            <dt className="meta-label">
               {fact.label}
             </dt>
             <dd className="text-sm text-foreground">{fact.value}</dd>

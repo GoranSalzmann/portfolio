@@ -11,6 +11,7 @@ import { ProjectProcess } from "@/components/project/project-process";
 import { ProjectScreens } from "@/components/project/project-screens";
 import { ProjectShowcase } from "@/components/project/project-showcase";
 import { ProjectTechStack } from "@/components/project/project-tech-stack";
+import { BulletList } from "@/components/ui/bullet-list";
 import { Container } from "@/components/ui/container";
 import { QuoteBlock } from "@/components/ui/quote-block";
 import { Section } from "@/components/ui/section";
@@ -622,23 +623,16 @@ export default function TinCanPage() {
               Tin Can läuft bei mir und meinem Freundeskreis. Bewusst offen
               dokumentiert ist, was darüber hinaus noch nicht getestet wurde:
             </p>
-            <ul className="space-y-3 text-sm text-muted">
-              {[
+            <BulletList
+              className="space-y-3"
+              items={[
                 "Safari und Smartphones für Voice und Kamera",
                 "Firefox für Video und verschlüsselte Anrufe",
                 "Ein Restore auf einer zweiten Maschine",
                 "Eine Installation durch jemand anderen als mich",
                 "SQLite only, ein App-Prozess – Postgres, Redis und S3 sind vorbereitet, aber nicht gebaut",
-              ].map((item) => (
-                <li key={item} className="flex gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="mt-2 h-1 w-1 shrink-0 bg-accent"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+              ]}
+            />
             <QuoteBlock
               quote="Expect rough edges on other people's servers, read the release notes before each upgrade, and keep backups."
               author="— README"

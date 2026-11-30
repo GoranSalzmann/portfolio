@@ -1,7 +1,5 @@
-import { Container } from "@/components/ui/container";
+import { ContentSection } from "@/components/ui/content-section";
 import { PhotoGallery } from "@/components/ui/photo-gallery";
-import { Section } from "@/components/ui/section";
-import { SectionHeader } from "@/components/ui/section-header";
 import type { Photo } from "@/lib/entry";
 
 interface GallerySectionProps {
@@ -25,11 +23,8 @@ export function GallerySection({
   variant = "default",
 }: GallerySectionProps) {
   return (
-    <Section variant={variant}>
-      <Container className="space-y-12">
-        <SectionHeader label={label} title={title} subtitle={intro} />
-        <PhotoGallery photos={photos} layout={layout} aspect={aspect} />
-      </Container>
-    </Section>
+    <ContentSection variant={variant} label={label} title={title} intro={intro}>
+      <PhotoGallery photos={photos} layout={layout} aspect={aspect} />
+    </ContentSection>
   );
 }

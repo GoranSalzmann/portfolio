@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { ThemeScript } from "@/components/theme/theme-script";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -25,9 +26,11 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mike Karl — Portfolio",
-  description:
-    "Mike Karl — Softwareengineer & Anwendungsentwickler aus Grafenau. Portfolio mit Projekten aus Systems Programming, Computer Graphics und Low-Level-Entwicklung.",
+  title: {
+    default: `${site.name} — Portfolio`,
+    template: `%s — ${site.name}`,
+  },
+  description: `${site.name} — Softwareengineer & Anwendungsentwickler aus Grafenau. Portfolio mit Case Studies, Werdegang und Hobbies.`,
   icons: {
     icon: "/favicon.svg",
   },
