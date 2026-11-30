@@ -11,10 +11,10 @@ import { sachsenring2026 as trip } from "@/lib/hobbies/sachsenring-2026";
 export const metadata: Metadata = {
   title: "MotoGP Sachsenring 2026 — Mike Karl",
   description:
-    "Fotos vom Liqui Moly Motorrad Grand Prix Deutschland 2026 am Sachsenring: Strecke, Fahrerlager, Sprint-Podium und Campingplätze.",
+    "Fotos vom Liqui Moly Motorrad Grand Prix Deutschland 2026 am Sachsenring: Strecke, Fahrerlager und Sprint-Podium.",
   openGraph: {
     title: "MotoGP am Sachsenring 2026",
-    description: "Ein Wochenende Motorrad-WM in Sachsen – in Bildern.",
+    description: "Ein Samstag Motorrad-WM in Sachsen – in Bildern.",
     images: [
       {
         url: trip.hero.src,
@@ -43,7 +43,7 @@ export default function Sachsenring2026Page() {
 
       <Section>
         <Container className="grid grid-cols-1 gap-12 md:grid-cols-[1fr_2fr]">
-          <SectionHeader label="Das Wochenende" />
+          <SectionHeader label="Der Samstag" />
           <div className="space-y-6 text-lg leading-relaxed text-muted">
             <p>
               Wer selbst Motorrad fährt, muss die MotoGP einmal live gesehen
@@ -52,10 +52,9 @@ export default function Sachsenring2026Page() {
               wirklich sind.
             </p>
             <p>
-              Der Sachsenring ist dafür ideal: eng, kurvig, mit Naturtribünen
-              direkt an der Strecke. Drei Tage Training, Qualifying, Tissot
-              Sprint und Rennen, dazu Sonne, Sonnenbrand und Campingplätze bis
-              zum Horizont.
+              Der Sachsenring ist dafür ideal: eng, kurvig, die Zuschauer
+              sitzen nah an der Strecke. Unser Tag war der Samstag mit
+              Qualifying und Tissot Sprint – dazu Sonne und Sonnenbrand.
             </p>
           </div>
         </Container>

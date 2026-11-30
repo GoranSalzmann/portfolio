@@ -57,7 +57,7 @@ export function HobbiesSection() {
           href={sachsenring2026.href}
           kicker="Fotoalbum / Motorradfahren"
           title={sachsenring2026.title}
-          description={`${sachsenring2026.event}: drei Tage Training, Sprint und Rennen – von der Naturtribüne bis zum Campingplatz.`}
+          description={`${sachsenring2026.event}: ein Samstag mit Qualifying und Tissot Sprint – von der Tribüne bis zum Podium.`}
           meta={`${sachsenring2026.dates} · ${sachsenring2026.photos.length} Fotos`}
           images={[sachsenring2026.cover, paddock, podium]}
         />

@@ -12,7 +12,7 @@ export const sachsenring2026 = {
   href: "/hobby/sachsenring-2026",
   title: "MotoGP am Sachsenring",
   event: "Liqui Moly Motorrad Grand Prix Deutschland 2026",
-  dates: "10.–12. Juli 2026",
+  dates: "Samstag, 11. Juli 2026",
   location: "Sachsenring, Hohenstein-Ernstthal",
   cover: {
     src: `${DIR}/kurve.webp`,
@@ -30,7 +30,7 @@ export const sachsenring2026 = {
     {
       src: `${DIR}/ticket.webp`,
       alt: "Eintrittskarte zum Liqui Moly Motorrad Grand Prix Deutschland 2026 am Schlüsselring",
-      caption: "Die Eintrittskarte – drei Tage Sachsenring.",
+      caption: "Die Eintrittskarte für den Samstag.",
       width: 1320,
       height: 2000,
     },
@@ -50,8 +50,8 @@ export const sachsenring2026 = {
     },
     {
       src: `${DIR}/zuschauerhang.webp`,
-      alt: "Zuschauer mit Schirmen und Campingstühlen am Hang über der Geraden",
-      caption: "Am Hang über der Geraden: Schirm, Campingstuhl, Windräder am Horizont.",
+      alt: "Zuschauer mit Sonnenschirmen am Hang über der Geraden, Tribünen im Hintergrund",
+      caption: "Am Hang über der Geraden: Sonnenschirm, Tribünen, Windräder am Horizont.",
       width: 2000,
       height: 1500,
     },
@@ -63,9 +63,9 @@ export const sachsenring2026 = {
       height: 2000,
     },
     {
-      src: `${DIR}/campingplatz.webp`,
-      alt: "Fan im MotoGP-Kalender-Shirt mit Strohhut auf einem Schotterweg, dahinter Campingplätze bis zum Horizont",
-      caption: "Zwischen den Sessions: Campingplätze, so weit das Auge reicht.",
+      src: `${DIR}/rundgang.webp`,
+      alt: "Fan im MotoGP-Kalender-Shirt mit Strohhut auf einem Schotterweg am Hang über der Strecke",
+      caption: "Zwischen den Sessions: Rundgang am Hang über der Strecke.",
       width: 1500,
       height: 2000,
     },
