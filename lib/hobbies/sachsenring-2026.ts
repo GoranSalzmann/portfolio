@@ -37,13 +37,6 @@ export const sachsenring2026 = {
       height: 2000,
     },
     {
-      src: `${DIR}/kurve.webp`,
-      alt: "Mehrere MotoGP-Motorräder in einer Linkskurve mit schwarz-rot-goldenen Curbs",
-      caption: "Das Feld im Linksbogen – aus der Nähe lauter, als man denkt.",
-      width: 1500,
-      height: 2000,
-    },
-    {
       src: `${DIR}/paddock.webp`,
       alt: "Blick über die Strecke auf das Fahrerlager mit den Trucks der Teams und Michelin-Banden",
       caption: "Fahrerlager hinter der Strecke: Team-Trucks, Hospitality, bestes Wetter.",
@@ -58,6 +51,13 @@ export const sachsenring2026 = {
       width: 2000,
       focus: "center bottom",
       height: 1500,
+    },
+    {
+      src: `${DIR}/kurve.webp`,
+      alt: "Mehrere MotoGP-Motorräder in einer Linkskurve mit schwarz-rot-goldenen Curbs",
+      caption: "Das Feld im Linksbogen – aus der Nähe lauter, als man denkt.",
+      width: 1500,
+      height: 2000,
     },
     {
       src: `${DIR}/sprint-podium.webp`,
