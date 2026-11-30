@@ -1,17 +1,36 @@
-import { Bike, Box, Camera } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Bike, Box, Camera } from "lucide-react";
+import { HobbyFeature } from "@/components/hobby/hobby-feature";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
+import { sachsenring2026 } from "@/lib/hobbies/sachsenring-2026";
 
-const hobbies = [
+const photo = (name: string) => {
+  const found = sachsenring2026.photos.find((p) => p.src.endsWith(`/${name}.webp`));
+  if (!found) throw new Error(`Missing Sachsenring photo: ${name}`);
+  return found;
+};
+const paddock = photo("paddock");
+const podium = photo("sprint-podium");
+
+const hobbies: {
+  icon: typeof Bike;
+  title: string;
+  shortDescription: string;
+  paragraphs: string[];
+  link?: { label: string; href: string };
+}[] = [
   {
     icon: Bike,
     title: "Motorradfahren",
     shortDescription: "Kopf frei bekommen.",
     paragraphs: [
       "Wenn der Schreibtisch zu viel wird, eine Runde auf dem Bike.",
+      "Und einmal im Jahr: MotoGP live an der Strecke.",
     ],
+    link: { label: "Sachsenring 2026", href: sachsenring2026.href },
   },
   {
     icon: Camera,
@@ -36,24 +55,24 @@ export function HobbiesSection() {
     <Section id="hobbies">
       <Container>
         <SectionHeader
-          label="02 / Hobbies"
+          label="03 / Hobbies"
           subtitle="Was ich außerhalb des Terminals mache."
           className="mb-8"
         />
-        <div className="mb-8 border border-border px-6 py-6 text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.1em] text-accent">
-            Coming Soon
+        <HobbyFeature
+          href={sachsenring2026.href}
+          kicker="Fotoalbum / Motorradfahren"
+          title={sachsenring2026.title}
+          description={`${sachsenring2026.event}: ein Samstag mit Qualifying und Tissot Sprint – von der Tribüne bis zum Podium.`}
+          meta={`${sachsenring2026.dates} · ${sachsenring2026.photos.length} Fotos`}
+          images={[sachsenring2026.cover, paddock, podium]}
+        />
+        <div className="mt-8 mb-8 flex items-center justify-center gap-4 border border-border px-6 py-4">
+          <div className="h-px w-[40px] bg-accent" />
+          <p className="font-mono text-xs uppercase tracking-wider text-muted">
+            Bilder zu Astrofotografie &amp; 3D-Printing folgen
           </p>
-          <div className="mt-4 flex items-center justify-center gap-4">
-            <div className="h-px w-[40px] bg-accent" />
-            <p className="font-mono text-xs uppercase tracking-wider text-muted">
-              Bilder folgen
-            </p>
-            <div className="h-px w-[40px] bg-accent" />
-          </div>
-          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted">
-            Fotos zu den Hobbies erscheinen hier, sobald sie bereit sind.
-          </p>
+          <div className="h-px w-[40px] bg-accent" />
         </div>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {hobbies.map((hobby) => (
@@ -72,6 +91,15 @@ export function HobbiesSection() {
                   <p key={paragraph.slice(0, 24)}>{paragraph}</p>
                 ))}
               </div>
+              {hobby.link && (
+                <Link
+                  href={hobby.link.href}
+                  className="inline-flex items-center gap-2 text-sm text-link"
+                >
+                  {hobby.link.label}
+                  <ArrowRight size={14} />
+                </Link>
+              )}
             </Card>
           ))}
         </div>

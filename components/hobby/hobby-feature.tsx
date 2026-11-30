@@ -1,0 +1,87 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
+interface FeatureImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+interface HobbyFeatureProps {
+  href: string;
+  kicker: string;
+  title: string;
+  description: string;
+  meta: string;
+  /** First image is shown large, the next two stacked beside it. */
+  images: [FeatureImage, FeatureImage, FeatureImage];
+}
+
+export function HobbyFeature({
+  href,
+  kicker,
+  title,
+  description,
+  meta,
+  images,
+}: HobbyFeatureProps) {
+  const [main, ...side] = images;
+
+  return (
+    <Link
+      href={href}
+      className="group grid grid-cols-1 border border-border transition-colors hover:border-accent/40 lg:grid-cols-[2fr_3fr]"
+    >
+      <div className="flex flex-col justify-between gap-8 p-8 md:p-10">
+        <div className="space-y-4">
+          <p className="font-mono text-xs uppercase tracking-[0.1em] text-accent">
+            {kicker}
+          </p>
+          <h3 className="font-display text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
+            {title}
+          </h3>
+          <p className="leading-relaxed text-muted">{description}</p>
+        </div>
+        <div className="space-y-4">
+          <p className="font-mono text-xs uppercase tracking-wider text-muted">
+            {meta}
+          </p>
+          <span className="inline-flex items-center gap-2 font-display font-medium text-accent">
+            Fotos ansehen
+            <ArrowRight
+              size={16}
+              className="transition-transform group-hover:translate-x-1"
+            />
+          </span>
+        </div>
+      </div>
+
+      <div className="grid h-80 grid-cols-[3fr_2fr] gap-px border-t border-border bg-border sm:h-96 lg:h-auto lg:min-h-[26rem] lg:border-t-0 lg:border-l">
+        <div className="relative overflow-hidden">
+          <Image
+            src={main.src}
+            alt={main.alt}
+            fill
+            sizes="(max-width: 1024px) 60vw, 450px"
+            className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
+          />
+        </div>
+        <div className="grid grid-rows-2 gap-px">
+          {side.map((image) => (
+            <div key={image.src} className="relative overflow-hidden">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                sizes="(max-width: 1024px) 40vw, 300px"
+                className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </Link>
+  );
+}
