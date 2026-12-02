@@ -5,6 +5,7 @@ import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
 import { projects } from "@/lib/projects";
 import { sectionLabel } from "@/lib/site";
+import { reveal } from "@/lib/motion";
 
 export function ProjectsSection() {
   return (
@@ -16,13 +17,20 @@ export function ProjectsSection() {
           className="mb-12"
         />
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} entry={project} />
+          {projects.map((project, i) => (
+            <div key={project.slug} {...reveal("up", i, 120)}>
+              <ProjectCard entry={project} className="h-full" />
+            </div>
           ))}
           {projects.length % 2 === 1 && (
-            <ComingSoon title="Weitere Projekte in Vorbereitung">
-              Weitere Case Studies erscheinen hier, sobald sie bereit sind.
-            </ComingSoon>
+            <div {...reveal("up", projects.length, 120)}>
+              <ComingSoon
+                title="Weitere Projekte in Vorbereitung"
+                className="h-full"
+              >
+                Weitere Case Studies erscheinen hier, sobald sie bereit sind.
+              </ComingSoon>
+            </div>
           )}
         </div>
       </Container>

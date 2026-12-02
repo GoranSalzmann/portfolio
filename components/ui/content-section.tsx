@@ -2,6 +2,7 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
 import { cn } from "@/lib/cn";
+import { reveal } from "@/lib/motion";
 
 interface ContentSectionProps {
   id?: string;
@@ -28,7 +29,9 @@ export function ContentSection({
     <Section id={id} variant={variant}>
       <Container className={cn("space-y-12", containerClassName)}>
         <SectionHeader label={label} title={title} subtitle={intro} />
-        {children}
+        <div className="space-y-12" {...reveal("up", 2)}>
+          {children}
+        </div>
       </Container>
     </Section>
   );

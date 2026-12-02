@@ -2,6 +2,7 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
 import type { Fact } from "@/lib/entry";
+import { reveal } from "@/lib/motion";
 
 interface ProseSectionProps {
   label?: string;
@@ -21,8 +22,10 @@ export function ProseSection({
   paragraphs,
   aside,
 }: ProseSectionProps) {
-  const text = paragraphs.map((paragraph) => (
-    <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+  const text = paragraphs.map((paragraph, i) => (
+    <p key={paragraph.slice(0, 32)} {...reveal("up", i + 1)}>
+      {paragraph}
+    </p>
   ));
 
   return (
@@ -33,7 +36,7 @@ export function ProseSection({
             <SectionHeader label={label} title={title} />
             <div className="space-y-6 leading-relaxed text-muted">{text}</div>
           </div>
-          {aside}
+          <div {...reveal("up", 2)}>{aside}</div>
         </Container>
       ) : (
         <Container className="grid grid-cols-1 gap-12 md:grid-cols-[1fr_2fr]">

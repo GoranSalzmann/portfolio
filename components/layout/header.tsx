@@ -232,8 +232,9 @@ export function Header() {
 
   return (
     <header
+      style={{ viewTransitionName: "site-header" }}
       className={cn(
-        "fixed left-0 right-0 top-0 z-50 h-[4.5rem] transition-colors duration-300",
+        "header-enter fixed left-0 right-0 top-0 z-50 h-[4.5rem] transition-colors duration-300",
         scrolled || menuOpen
           ? "border-b border-border/50 bg-background"
           : "border-b border-transparent bg-transparent"
@@ -256,6 +257,7 @@ export function Header() {
                   href={link.href}
                   label={link.label}
                   activeSection={highlightedSection}
+                  className="nav-underline"
                 />
               </li>
             ))}
@@ -275,6 +277,10 @@ export function Header() {
           />
         </div>
       </nav>
+      <div
+        aria-hidden="true"
+        className="scroll-progress absolute inset-x-0 -bottom-px h-px bg-accent"
+      />
     </header>
   );
 }

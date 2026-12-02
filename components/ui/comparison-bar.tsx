@@ -39,7 +39,7 @@ export function ComparisonBar({
         </p>
       </div>
       <dl className="space-y-2">
-        {values.map((v) => (
+        {values.map((v, i) => (
           <div
             key={v.name}
             className="grid grid-cols-[5.5rem_1fr] items-center gap-3"
@@ -59,7 +59,11 @@ export function ComparisonBar({
                     "block h-full",
                     v.highlight ? "bg-accent" : "bg-muted/50"
                   )}
-                  style={{ width: `${Math.max((v.value / max) * 100, 2)}%` }}
+                  data-reveal="bar"
+                  style={{
+                    width: `${Math.max((v.value / max) * 100, 2)}%`,
+                    ["--reveal-delay" as string]: `${i * 120}ms`,
+                  }}
                 />
               </span>
               <span

@@ -2,6 +2,7 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
 import { sectionLabel } from "@/lib/site";
+import { reveal } from "@/lib/motion";
 
 export function AboutSection() {
   return (
@@ -10,7 +11,7 @@ export function AboutSection() {
         <div className="space-y-8">
           <SectionHeader label={sectionLabel("about")} />
           <div className="max-w-3xl space-y-6 leading-relaxed text-muted">
-            <p>
+            <p {...reveal("up", 0)}>
               Ich bin Softwareengineer und entwickle saubere, skalierbare
               Lösungen – mit modernen Ansätzen, die helfen, Skills stetig zu
               erweitern. Meine Stärke
@@ -18,13 +19,13 @@ export function AboutSection() {
               IT-Systemen und ein breit gefächertes Fachwissen, von
               Rechnerarchitektur bis zu Programmier-Patterns.
             </p>
-            <p>
+            <p {...reveal("up", 1)}>
               Durch Erfahrung in verschiedenen Bereichen bin ich auch für
               Integration, Administration und DevOps-Aufgaben gewappnet. Ich
               arbeite gerne dort, wo Architekturentscheidungen Wirkung zeigen –
               von der Systemebene bis zur Anwendung.
             </p>
-            <p>
+            <p {...reveal("up", 2)}>
               Neben der Arbeit fahre ich Motorrad, fotografiere den Nachthimmel
               und drucke 3D-Modelle.
             </p>

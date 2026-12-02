@@ -21,7 +21,7 @@ export function Button({
   type = "button",
 }: ButtonProps) {
   const styles = cn(
-    "inline-flex items-center gap-2 font-display font-medium transition-colors",
+    "inline-flex items-center gap-2 font-display font-medium transition-[color,background-color,border-color,scale] duration-200 active:scale-[0.97] motion-reduce:active:scale-100",
     size === "md" && "px-6 py-3",
     size === "sm" && "px-4 py-2 text-sm",
     variant === "primary" &&

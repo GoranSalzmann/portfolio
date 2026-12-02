@@ -1,5 +1,6 @@
 import { ChipList } from "@/components/ui/chip";
 import { cn } from "@/lib/cn";
+import { reveal } from "@/lib/motion";
 
 export interface TimelineEntry {
   year: string;
@@ -17,7 +18,10 @@ interface TimelineProps {
 export function Timeline({ items, className }: TimelineProps) {
   return (
     <div className={cn("relative", className)}>
-      <div className="absolute bottom-0 left-4 top-0 w-px bg-border md:left-1/2 md:-translate-x-px" />
+      <div
+        className="absolute bottom-0 left-4 top-0 w-px bg-border md:left-1/2 md:-translate-x-px"
+        {...reveal("line")}
+      />
 
       <div className="space-y-12">
         {items.map((item) => (
@@ -33,7 +37,10 @@ function TimelineItem({ item }: { item: TimelineEntry }) {
 
   return (
     <div className="relative flex items-start md:items-center">
-      <div className="absolute left-4 z-10 mt-2 h-3 w-3 -translate-x-1/2 border-2 border-background bg-accent md:left-1/2 md:mt-0" />
+      <div
+        className="absolute left-4 z-10 mt-2 h-3 w-3 -translate-x-1/2 border-2 border-background bg-accent md:left-1/2 md:mt-0"
+        {...reveal("pop", 2)}
+      />
 
       <div
         className={cn(
@@ -41,7 +48,7 @@ function TimelineItem({ item }: { item: TimelineEntry }) {
           isLeft ? "md:pr-12 md:text-right" : "md:ml-auto md:pl-12"
         )}
       >
-        <div className="space-y-3">
+        <div className="space-y-3" {...reveal(isLeft ? "left" : "right", 1)}>
           <span className="font-mono text-sm text-accent">{item.year}</span>
           <h3 className="font-display text-xl font-semibold tracking-tight text-foreground">
             {item.title}
