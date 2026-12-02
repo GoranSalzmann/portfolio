@@ -476,10 +476,22 @@ body {
 }
 
 /* Shared-element morphs between a home card and its detail page. */
+/*
+ * Morph groups must sit above the page crossfade: the incoming page is a
+ * new-only snapshot, so by default it is painted on top of them and its
+ * opaque background hides the morph until the transition ends.
+ */
 ::view-transition-group(.morph),
 ::view-transition-group(.morph-text) {
+  z-index: 50;
   animation-duration: 550ms;
   animation-timing-function: var(--ease-out-expo);
+}
+
+/* Swap the two title snapshots early, so the scaled text barely ghosts. */
+::view-transition-old(.morph-text),
+::view-transition-new(.morph-text) {
+  animation-duration: 220ms;
 }
 
 /* Keep image crops instead of stretching between aspect ratios. */
