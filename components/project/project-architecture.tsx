@@ -54,7 +54,8 @@ export function ProjectArchitecture({
 
             <ol className="flex flex-wrap items-center gap-2">
               {plane.path.map((hop, hopIndex) => (
-                <Fragment key={hop.name}>
+                // A path can pass the same hop twice (Browser → SFU → Browser).
+                <Fragment key={`${hopIndex}-${hop.name}`}>
                   {hopIndex > 0 && (
                     <ArrowRight
                       size={14}
