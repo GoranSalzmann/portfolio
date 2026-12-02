@@ -484,7 +484,7 @@ body {
 ::view-transition-group(.morph),
 ::view-transition-group(.morph-text) {
   z-index: 50;
-  animation-duration: 550ms;
+  animation-duration: 400ms;
   animation-timing-function: var(--ease-out-expo);
 }
 
@@ -497,7 +497,7 @@ body {
 }
 
 ::view-transition-image-pair(.morph-text) {
-  animation: 550ms ease-out both morph-blur;
+  animation: 400ms ease-out both morph-blur;
 }
 
 @keyframes morph-blur {
