@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { ChipList } from "@/components/ui/chip";
 import { cn } from "@/lib/cn";
 import { entryHref, type Entry } from "@/lib/entry";
-import { Morph } from "@/components/motion/morph";
+import { Morph, MorphTitle } from "@/components/motion/morph";
 
 interface ProjectCardProps {
   entry: Entry;
@@ -52,9 +52,7 @@ export function ProjectCard({
       <div className="space-y-4 p-6">
         <ChipList items={entry.tags.slice(0, maxTags)} />
         <h3 className="font-display text-xl font-semibold tracking-tight text-foreground">
-          <Morph slug={entry.slug} kind="title">
-            <span className="inline-block">{entry.title}</span>
-          </Morph>
+          <MorphTitle slug={entry.slug} title={entry.title} />
         </h3>
         <p className="text-sm leading-relaxed text-muted">
           {entry.summary}

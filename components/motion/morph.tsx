@@ -1,4 +1,4 @@
-import { ViewTransition } from "react";
+import { Fragment, ViewTransition } from "react";
 
 export type MorphKind = "image" | "title";
 
@@ -29,4 +29,25 @@ export function Morph({
       {children}
     </ViewTransition>
   );
+}
+
+/**
+ * An entry title that morphs word by word. A title often wraps differently
+ * on the card and on the detail page; morphing each word separately lets
+ * words reflow between lines, and keeps both snapshots of a word the same
+ * shape so the crossfade does not ghost.
+ */
+export function MorphTitle({ slug, title }: { slug: string; title: string }) {
+  return title.split(" ").map((word, i) => (
+    <Fragment key={i}>
+      {i > 0 && " "}
+      <ViewTransition
+        name={`${morphName(slug, "title")}-${i}`}
+        share="morph-text"
+        default="none"
+      >
+        <span className="inline-block">{word}</span>
+      </ViewTransition>
+    </Fragment>
+  ));
 }

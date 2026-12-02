@@ -488,12 +488,6 @@ body {
   animation-timing-function: var(--ease-out-expo);
 }
 
-/* Swap the two title snapshots early, so the scaled text barely ghosts. */
-::view-transition-old(.morph-text),
-::view-transition-new(.morph-text) {
-  animation-duration: 220ms;
-}
-
 /* Keep image crops instead of stretching between aspect ratios. */
 ::view-transition-old(.morph),
 ::view-transition-new(.morph) {

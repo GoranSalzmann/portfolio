@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { entryHref, type Entry, type Photo } from "@/lib/entry";
-import { Morph } from "@/components/motion/morph";
+import { Morph, MorphTitle } from "@/components/motion/morph";
 
 interface AlbumCardProps {
   entry: Entry;
@@ -26,9 +26,7 @@ export function AlbumCard({ entry, images, cta = "Fotos ansehen" }: AlbumCardPro
             {entry.label}
           </p>
           <h3 className="font-display text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-            <Morph slug={entry.slug} kind="title">
-              <span className="inline-block">{entry.title}</span>
-            </Morph>
+            <MorphTitle slug={entry.slug} title={entry.title} />
           </h3>
           <p className="leading-relaxed text-muted">{entry.summary}</p>
         </div>

@@ -8,7 +8,7 @@ import { Section } from "@/components/ui/section";
 import { cn } from "@/lib/cn";
 import { entryKinds, type Entry, type Fact } from "@/lib/entry";
 import { reveal } from "@/lib/motion";
-import { Morph } from "@/components/motion/morph";
+import { Morph, MorphTitle } from "@/components/motion/morph";
 
 interface EntryHeroProps {
   entry: Entry;
@@ -43,9 +43,7 @@ export function EntryHero({ entry }: EntryHeroProps) {
               className="font-display font-bold leading-[0.9] tracking-tight text-foreground"
               style={{ fontSize: "clamp(2.5rem, 8vw, 6rem)" }}
             >
-              <Morph slug={entry.slug} kind="title">
-                <span className="inline-block">{entry.title}</span>
-              </Morph>
+              <MorphTitle slug={entry.slug} title={entry.title} />
             </h1>
             <p
               className="max-w-3xl font-display text-xl font-medium text-accent md:text-2xl"
