@@ -5,6 +5,7 @@ import { Section } from "@/components/ui/section";
 import { cn } from "@/lib/cn";
 import { adjacentEntries } from "@/lib/entries";
 import { entryHref, entryKinds, type Entry } from "@/lib/entry";
+import { reveal } from "@/lib/motion";
 
 interface EntryNavProps {
   entry: Pick<Entry, "kind" | "slug">;
@@ -22,6 +23,7 @@ export function EntryNav({ entry }: EntryNavProps) {
           "flex flex-col items-center gap-6 md:flex-row",
           prev || next ? "justify-between" : "justify-center"
         )}
+        {...reveal("up")}
       >
         {prev ? (
           <Button href={entryHref(prev)} variant="outline" className="gap-3">

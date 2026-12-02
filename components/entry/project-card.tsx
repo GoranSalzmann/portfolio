@@ -24,7 +24,7 @@ export function ProjectCard({
     <Link
       href={entryHref(entry)}
       className={cn(
-        "group block overflow-hidden border border-border bg-background transition-colors duration-300 hover:border-accent/50",
+        "group block overflow-hidden border border-border bg-background transition-[border-color,translate,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_24px_48px_-30px_rgb(0_0_0/0.5)] motion-reduce:hover:translate-y-0",
         className
       )}
     >

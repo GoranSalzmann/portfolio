@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { GlowBackdrop } from "@/components/effects/glow-backdrop";
 import { ParticleGrid } from "@/components/effects/particle-grid";
 import { AccentDivider } from "@/components/ui/accent-divider";
+import { delay } from "@/lib/motion";
 import { site } from "@/lib/site";
 import { useReducedMotion } from "@/lib/use-media-query";
 
@@ -62,7 +63,10 @@ export function HeroSection() {
       <GlowBackdrop />
 
       <div className="relative z-10 px-6 text-center">
-        <div className="mb-6 overflow-hidden font-mono text-sm uppercase tracking-[0.1em] text-accent md:text-base">
+        <div
+          className="hero-fade mb-6 overflow-hidden font-mono text-sm uppercase tracking-[0.1em] text-accent md:text-base"
+          style={delay(700)}
+        >
           <SubtitleFlipper />
         </div>
         <h1
@@ -72,18 +76,39 @@ export function HeroSection() {
           {site.name
             .toUpperCase()
             .split(" ")
-            .map((part) => (
-              <span key={part} className="block">
-                {part}
+            .map((part, i) => (
+              <span key={part} className="block overflow-hidden pb-[0.04em]">
+                <span className="hero-rise block" style={delay(150 + i * 120)}>
+                  {part}
+                </span>
               </span>
             ))}
         </h1>
-        <AccentDivider className="mt-6">
-          <p className="font-mono text-xs tracking-wider text-muted md:text-sm">
+        <AccentDivider
+          className="mt-6"
+          lineClassName="hero-line"
+          lineStyle={delay(650)}
+        >
+          <p
+            className="hero-fade font-mono text-xs tracking-wider text-muted md:text-sm"
+            style={delay(900)}
+          >
             {site.location}
           </p>
         </AccentDivider>
       </div>
+
+      <a
+        href="#about"
+        aria-label="Weiter nach unten"
+        className="hero-fade absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 text-muted transition-colors hover:text-accent"
+        style={delay(1400)}
+      >
+        <span className="font-mono text-[0.65rem] uppercase tracking-[0.25em]">
+          Scroll
+        </span>
+        <span className="scroll-cue-track h-10 w-px bg-border" />
+      </a>
     </section>
   );
 }

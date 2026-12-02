@@ -6,6 +6,8 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { ThemeScript } from "@/components/theme/theme-script";
+import { MotionScript } from "@/components/motion/motion-script";
+import { RevealObserver } from "@/components/motion/reveal-observer";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -47,12 +49,14 @@ export default function RootLayout({
     >
       <head>
         <ThemeScript />
+        <MotionScript />
       </head>
       <body className="flex min-h-full flex-col font-body antialiased">
         <ThemeProvider>
           <Header />
           <div className="flex-1">{children}</div>
           <Footer />
+          <RevealObserver />
         </ThemeProvider>
         <Analytics />
         <SpeedInsights />
