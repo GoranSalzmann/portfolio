@@ -8,7 +8,6 @@ import { ThemeProvider } from "@/components/theme/theme-provider";
 import { ThemeScript } from "@/components/theme/theme-script";
 import { MotionScript } from "@/components/motion/motion-script";
 import { RevealObserver } from "@/components/motion/reveal-observer";
-import { HistoryTransition } from "@/components/motion/history-transition";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -58,7 +57,6 @@ export default function RootLayout({
           <div className="flex-1">{children}</div>
           <Footer />
           <RevealObserver />
-          <HistoryTransition />
         </ThemeProvider>
         <Analytics />
         <SpeedInsights />
