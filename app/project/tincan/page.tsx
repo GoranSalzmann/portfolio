@@ -30,6 +30,7 @@ export default function TinCanPage() {
 
         <ProjectShowcase
           {...tincan.showcase}
+          morphSlug={tincan.slug}
           url="localhost:5173/channels/lounge"
           caption="Voice-Channel mit Bildschirmübertragung, Ende-zu-Ende-verschlüsselt. Aufgenommen auf einer frischen Testinstanz mit Demo-Daten."
         />

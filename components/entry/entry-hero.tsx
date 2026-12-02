@@ -8,6 +8,7 @@ import { Section } from "@/components/ui/section";
 import { cn } from "@/lib/cn";
 import { entryKinds, type Entry, type Fact } from "@/lib/entry";
 import { reveal } from "@/lib/motion";
+import { Morph } from "@/components/motion/morph";
 
 interface EntryHeroProps {
   entry: Entry;
@@ -40,13 +41,11 @@ export function EntryHero({ entry }: EntryHeroProps) {
             </p>
             <h1
               className="font-display font-bold leading-[0.9] tracking-tight text-foreground"
-              data-reveal="up"
-              style={{
-                fontSize: "clamp(2.5rem, 8vw, 6rem)",
-                ...reveal("up", 2).style,
-              }}
+              style={{ fontSize: "clamp(2.5rem, 8vw, 6rem)" }}
             >
-              {entry.title}
+              <Morph slug={entry.slug} kind="title">
+                <span className="inline-block">{entry.title}</span>
+              </Morph>
             </h1>
             <p
               className="max-w-3xl font-display text-xl font-medium text-accent md:text-2xl"
@@ -77,16 +76,18 @@ export function EntryHero({ entry }: EntryHeroProps) {
 
         {hero ? (
           <figure className="relative overflow-hidden border border-border">
-            <Image
-              src={hero.src}
-              alt={hero.alt}
-              width={hero.width}
-              height={hero.height}
-              preload
-              sizes="(max-width: 1200px) 90vw, 1200px"
-              style={{ objectPosition: hero.focus ?? "center" }}
-              className="aspect-[4/3] h-auto w-full object-cover md:aspect-[21/9]"
-            />
+            <Morph slug={entry.slug} kind="image">
+              <Image
+                src={hero.src}
+                alt={hero.alt}
+                width={hero.width}
+                height={hero.height}
+                preload
+                sizes="(max-width: 1200px) 90vw, 1200px"
+                style={{ objectPosition: hero.focus ?? "center" }}
+                className="aspect-[4/3] h-auto w-full object-cover md:aspect-[21/9]"
+              />
+            </Morph>
             <FactStrip facts={entry.facts} className="border-t" />
           </figure>
         ) : (

@@ -475,6 +475,31 @@ body {
   }
 }
 
+/* Shared-element morphs between a home card and its detail page. */
+::view-transition-group(.morph),
+::view-transition-group(.morph-text) {
+  animation-duration: 550ms;
+  animation-timing-function: var(--ease-out-expo);
+}
+
+/* Keep image crops instead of stretching between aspect ratios. */
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+::view-transition-image-pair(.morph-text) {
+  animation: 550ms ease-out both morph-blur;
+}
+
+@keyframes morph-blur {
+  35% {
+    filter: blur(2px);
+  }
+}
+
 ::view-transition-group(site-header) {
   animation: none;
   z-index: 100;

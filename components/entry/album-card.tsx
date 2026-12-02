@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { entryHref, type Entry, type Photo } from "@/lib/entry";
+import { Morph } from "@/components/motion/morph";
 
 interface AlbumCardProps {
   entry: Entry;
@@ -25,7 +26,9 @@ export function AlbumCard({ entry, images, cta = "Fotos ansehen" }: AlbumCardPro
             {entry.label}
           </p>
           <h3 className="font-display text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-            {entry.title}
+            <Morph slug={entry.slug} kind="title">
+              <span className="inline-block">{entry.title}</span>
+            </Morph>
           </h3>
           <p className="leading-relaxed text-muted">{entry.summary}</p>
         </div>
@@ -44,15 +47,17 @@ export function AlbumCard({ entry, images, cta = "Fotos ansehen" }: AlbumCardPro
       </div>
 
       <div className="grid h-80 grid-cols-[3fr_2fr] gap-px border-t border-border bg-border sm:h-96 lg:h-auto lg:min-h-[26rem] lg:border-t-0 lg:border-l">
-        <div className="relative overflow-hidden">
-          <Image
-            src={main.src}
-            alt={main.alt}
-            fill
-            sizes="(max-width: 1024px) 60vw, 450px"
-            className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
-          />
-        </div>
+        <Morph slug={entry.slug} kind="image">
+          <div className="relative overflow-hidden">
+            <Image
+              src={main.src}
+              alt={main.alt}
+              fill
+              sizes="(max-width: 1024px) 60vw, 450px"
+              className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
+            />
+          </div>
+        </Morph>
         <div className="grid grid-rows-2 gap-px">
           {side.map((image) => (
             <div key={image.src} className="relative overflow-hidden">
