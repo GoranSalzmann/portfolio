@@ -14,6 +14,11 @@ Single-scroll landing page with anchor navigation, plus detail pages for project
 |-------|-------------|
 | `/` | Landing — About, Projects, Hobbies, Timeline, Contact |
 | `/project/tincan` | Case study: Tin Can (self-hosted voice & text chat) |
+| `/project/filament-rack` | Case study: Filament Rack (3D printing filament inventory) |
+| `/project/godbox` | Case study: Godbox (3D falling sand god game) |
+| `/project/fishtank-submarine` | Case study: Fishtank Submarine (3D browser game) |
+| `/project/scree` | Case study: Scree (voxel showcase page, fictional product) |
+| `/project/ichor` | Case study: Ichor One (promo page, fictional product) |
 | `/hobby/sachsenring-2026` | Photo album: MotoGP at the Sachsenring |
 
 ### Entries: projects and hobbies
@@ -21,7 +26,7 @@ Single-scroll landing page with anchor navigation, plus detail pages for project
 Projects and hobby albums share one data model, `Entry` in [`lib/entry.ts`](lib/entry.ts): title, subtitle, label, summary, tags, facts, links, cover and hero image, SEO fields. Each entry has its own data file; registries list them in display order:
 
 ```
-lib/projects/tincan.ts            → lib/projects/index.ts  (projects)
+lib/projects/<slug>.ts            → lib/projects/index.ts  (projects)
 lib/hobbies/sachsenring-2026.ts   → lib/hobbies/index.ts   (hobbyEntries, hobby cards)
 ```
 
@@ -32,7 +37,7 @@ Everything around the page body is derived from that data:
 - **Metadata** — `entryMetadata()` (title, description, Open Graph image)
 - **Footer navigation** — `EntryNav` with `adjacentEntries()` from [`lib/entries.ts`](lib/entries.ts)
 
-The body in between stays free: Tin Can uses the case-study blocks, the Sachsenring page a prose section and a photo gallery.
+The body in between stays free: Tin Can composes the case-study blocks itself, the smaller projects share `CompactCaseStudy`, and the Sachsenring page uses a prose section and a photo gallery.
 
 ### Adding an entry
 
@@ -51,7 +56,7 @@ app/
 ├── layout.tsx              # Root layout, fonts, metadata + title template
 ├── page.tsx                # Home — composes all sections
 ├── not-found.tsx           # Styled 404 page
-├── project/tincan/         # Tin Can case study
+├── project/<slug>/         # One folder per case study
 └── hobby/sachsenring-2026/ # Sachsenring photo album
 
 components/
@@ -103,6 +108,7 @@ Small, composable building blocks. Repeated patterns live in one component each 
 
 | Component | Purpose |
 |-----------|---------|
+| `CompactCaseStudy` | Whole page body for a small project: intro, features, gallery, technique, limits, stack |
 | `ProjectShowcase` | Large lead screenshot in a browser frame |
 | `ProjectFeatures` | Feature cards + stat grid |
 | `ProjectArchitecture` | Architecture planes: path and failure impact |
