@@ -13,7 +13,7 @@ export function ProjectsSection() {
       <Container>
         <SectionHeader
           label={sectionLabel("projects", "Ausgewählte Projekte")}
-          subtitle="Case Studies mit Architektur, Tech Stack und Entstehungsgeschichte."
+          subtitle="Case Studies zu Technik, Architektur und Tech Stack."
           className="mb-12"
         />
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">

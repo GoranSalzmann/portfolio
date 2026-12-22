@@ -76,7 +76,8 @@ export async function entryOgImage(entry: Entry) {
           style={{
             fontFamily: ogFonts.display,
             fontWeight: 700,
-            fontSize: 132,
+            // Long titles wrap onto two lines, which needs a smaller size to fit.
+            fontSize: entry.title.length > 14 ? 108 : 132,
             lineHeight: 0.9,
             letterSpacing: "-0.025em",
             color: ogColors.foreground,
