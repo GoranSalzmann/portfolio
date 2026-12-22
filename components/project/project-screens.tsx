@@ -36,7 +36,7 @@ export function ProjectScreens({
             width={desktop.width}
             height={desktop.height}
             url={desktop.url}
-            sizes="(max-width: 1024px) 100vw, 880px"
+            sizes="(max-width: 1024px) 100vw, 1100px"
           />
           {desktop.caption && (
             <p className="font-mono text-xs text-muted">{desktop.caption}</p>

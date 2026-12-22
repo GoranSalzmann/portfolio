@@ -25,7 +25,7 @@ export function BrowserFrame({
   height,
   url,
   eager = false,
-  sizes = "(max-width: 1200px) 100vw, 1200px",
+  sizes = "(max-width: 1440px) 100vw, 1440px",
   className,
 }: BrowserFrameProps) {
   return (

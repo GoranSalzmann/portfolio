@@ -240,7 +240,7 @@ export function Header() {
           : "border-b border-transparent bg-transparent"
       )}
     >
-      <nav className="mx-auto flex h-full max-w-[1400px] items-center justify-between px-[5vw]">
+      <nav className="mx-auto flex h-full max-w-[calc(90rem+10vw)] items-center justify-between px-[5vw]">
         <Link
           href="/"
           onClick={() => setMenuPath(null)}

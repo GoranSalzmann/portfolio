@@ -51,7 +51,7 @@ export function AlbumCard({ entry, images, cta = "Fotos ansehen" }: AlbumCardPro
               src={main.src}
               alt={main.alt}
               fill
-              sizes="(max-width: 1024px) 60vw, 450px"
+              sizes="(max-width: 1024px) 60vw, 520px"
               className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
             />
           </div>
@@ -63,7 +63,7 @@ export function AlbumCard({ entry, images, cta = "Fotos ansehen" }: AlbumCardPro
                 src={image.src}
                 alt={image.alt}
                 fill
-                sizes="(max-width: 1024px) 40vw, 300px"
+                sizes="(max-width: 1024px) 40vw, 350px"
                 className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
               />
             </div>

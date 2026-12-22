@@ -35,7 +35,7 @@ export function ProjectCard({
             src={entry.cover.src}
             alt={entry.cover.alt}
             fill
-            sizes="(max-width: 768px) 100vw, 33vw"
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 470px"
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
           />
           <div className="absolute inset-0 flex translate-y-full items-center justify-center bg-background/60 transition-transform duration-500 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:translate-y-0">

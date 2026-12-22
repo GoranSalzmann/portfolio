@@ -27,7 +27,7 @@ export function ProjectProcess({
 }: ProjectProcessProps) {
   return (
     <ContentSection variant="surface" label={label} title={title} intro={intro}>
-      <ol className="grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2">
+      <ol className="grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
         {steps.map((step, index) => (
           <li key={step.title} className="grid grid-cols-[3rem_1fr] gap-4">
             <span className="font-display text-3xl font-bold leading-none text-accent/40">

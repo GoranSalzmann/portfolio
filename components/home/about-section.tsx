@@ -8,9 +8,9 @@ export function AboutSection() {
   return (
     <Section id="about">
       <Container>
-        <div className="space-y-8">
+        <div className="space-y-8 xl:grid xl:grid-cols-[1fr_2fr] xl:gap-12 xl:space-y-0">
           <SectionHeader label={sectionLabel("about")} />
-          <div className="max-w-3xl space-y-6 leading-relaxed text-muted">
+          <div className="max-w-3xl space-y-6 leading-relaxed text-muted xl:text-lg">
             <p {...reveal("up", 0)}>
               Ich bin Softwareengineer und entwickle saubere, skalierbare
               Lösungen – mit modernen Ansätzen, die helfen, Skills stetig zu

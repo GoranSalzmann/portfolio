@@ -32,7 +32,7 @@ export function ProjectShowcase({
       height={height}
       url={url}
       eager
-      sizes="(max-width: 1400px) 100vw, 1400px"
+      sizes="(max-width: 1536px) 100vw, 1536px"
     />
   );
 
