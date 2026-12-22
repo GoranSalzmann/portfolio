@@ -122,7 +122,7 @@ export function PhotoGallery({
             src={photo.src}
             alt={photo.alt}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 400px"
+            sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 470px"
             style={{
               objectPosition:
                 photo.focus ?? (aspect === "screen" && !masonry ? "top" : "center"),

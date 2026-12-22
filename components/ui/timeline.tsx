@@ -48,7 +48,10 @@ function TimelineItem({ item }: { item: TimelineEntry }) {
           isLeft ? "md:pr-12 md:text-right" : "md:ml-auto md:pl-12"
         )}
       >
-        <div className="space-y-3" {...reveal(isLeft ? "left" : "right", 1)}>
+        <div
+          className={cn("space-y-3 xl:max-w-xl", isLeft && "xl:ml-auto")}
+          {...reveal(isLeft ? "left" : "right", 1)}
+        >
           <span className="font-mono text-sm text-accent">{item.year}</span>
           <h3 className="font-display text-xl font-semibold tracking-tight text-foreground">
             {item.title}

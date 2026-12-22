@@ -27,7 +27,7 @@ export function ProjectFeatures({
     <ContentSection
       variant="surface"
       title={title}
-      containerClassName="max-w-[800px]"
+      containerClassName="max-w-[800px] xl:max-w-[90rem]"
     >
       <FeatureGrid features={features} />
       <StatGrid stats={stats} />

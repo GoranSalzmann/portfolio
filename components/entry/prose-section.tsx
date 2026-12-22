@@ -31,8 +31,8 @@ export function ProseSection({
   return (
     <Section>
       {aside ? (
-        <Container className="grid grid-cols-1 items-start gap-16 lg:grid-cols-[3fr_2fr]">
-          <div className="space-y-8">
+        <Container className="grid grid-cols-1 items-start gap-16 lg:grid-cols-[3fr_2fr] xl:grid-cols-[2fr_1fr]">
+          <div className="space-y-8 xl:grid xl:grid-cols-[1fr_2fr] xl:gap-16 xl:space-y-0">
             <SectionHeader label={label} title={title} />
             <div className="space-y-6 leading-relaxed text-muted">{text}</div>
           </div>
@@ -41,7 +41,7 @@ export function ProseSection({
       ) : (
         <Container className="grid grid-cols-1 gap-12 md:grid-cols-[1fr_2fr]">
           <SectionHeader label={label} title={title} />
-          <div className="space-y-6 text-lg leading-relaxed text-muted">
+          <div className="max-w-3xl space-y-6 text-lg leading-relaxed text-muted">
             {text}
           </div>
         </Container>

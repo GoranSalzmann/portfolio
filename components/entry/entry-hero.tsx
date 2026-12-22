@@ -35,41 +35,45 @@ export function EntryHero({ entry }: EntryHeroProps) {
             <span>{kind.backLabel}</span>
           </Link>
 
-          <div className="space-y-4">
-            <p className="section-label" {...reveal("up", 1)}>
-              {entry.label}
-            </p>
-            <h1
-              className="font-display font-bold leading-[0.9] tracking-tight text-foreground"
-              style={{ fontSize: "clamp(2.5rem, 8vw, 6rem)" }}
-            >
-              <MorphTitle slug={entry.slug} title={entry.title} />
-            </h1>
-            <p
-              className="max-w-3xl font-display text-xl font-medium text-accent md:text-2xl"
-              {...reveal("up", 3)}
-            >
-              {entry.subtitle}
-            </p>
-          </div>
-
-          <ChipList items={entry.tags} />
-
-          {links && links.length > 0 && (
-            <div className="flex flex-wrap gap-3">
-              {links.map((link) => (
-                <Button
-                  key={link.href}
-                  href={link.href}
-                  variant="outline"
-                  size="sm"
-                >
-                  {link.label}
-                  <ArrowUpRight size={14} />
-                </Button>
-              ))}
+          <div className="space-y-8 xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:items-end xl:gap-16 xl:space-y-0">
+            <div className="space-y-4">
+              <p className="section-label" {...reveal("up", 1)}>
+                {entry.label}
+              </p>
+              <h1
+                className="font-display font-bold leading-[0.9] tracking-tight text-foreground"
+                style={{ fontSize: "clamp(2.5rem, 8vw, 6rem)" }}
+              >
+                <MorphTitle slug={entry.slug} title={entry.title} />
+              </h1>
+              <p
+                className="max-w-3xl font-display text-xl font-medium text-accent md:text-2xl"
+                {...reveal("up", 3)}
+              >
+                {entry.subtitle}
+              </p>
             </div>
-          )}
+
+            <div className="space-y-8 xl:space-y-6">
+              <ChipList items={entry.tags} />
+
+              {links && links.length > 0 && (
+                <div className="flex flex-wrap gap-3">
+                  {links.map((link) => (
+                    <Button
+                      key={link.href}
+                      href={link.href}
+                      variant="outline"
+                      size="sm"
+                    >
+                      {link.label}
+                      <ArrowUpRight size={14} />
+                    </Button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
         </div>
 
         {hero ? (
@@ -81,7 +85,7 @@ export function EntryHero({ entry }: EntryHeroProps) {
                 width={hero.width}
                 height={hero.height}
                 preload
-                sizes="(max-width: 1200px) 90vw, 1200px"
+                sizes="(max-width: 1600px) 90vw, 1440px"
                 style={{ objectPosition: hero.focus ?? "center" }}
                 className="aspect-[4/3] h-auto w-full object-cover md:aspect-[21/9]"
               />

@@ -65,7 +65,7 @@ export function ProjectHistory({
                 {kindLabel[entry.kind]}
               </p>
             </div>
-            <div className="space-y-2 md:pl-2">
+            <div className="space-y-2 md:pl-2 xl:grid xl:grid-cols-[20rem_minmax(0,1fr)] xl:items-start xl:gap-10 xl:space-y-0">
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="font-display text-lg font-semibold text-foreground">
                   {entry.title}

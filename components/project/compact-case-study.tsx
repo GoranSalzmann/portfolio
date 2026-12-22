@@ -86,7 +86,10 @@ export function CompactCaseStudy({
           title="Was es nicht ist"
           intro={limits.intro}
         >
-          <BulletList className="max-w-3xl space-y-3" items={limits.items} />
+          <BulletList
+            className="max-w-3xl space-y-3 xl:grid xl:max-w-none xl:grid-cols-2 xl:gap-x-16 xl:gap-y-3 xl:space-y-0"
+            items={limits.items}
+          />
         </ContentSection>
 
         <ProjectTechStack
